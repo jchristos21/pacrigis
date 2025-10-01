@@ -1,0 +1,125 @@
+﻿<controls:ProWindow x:Class="PACRIGIS.UI.Formularios.ProyectoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
+        mc:Ignorable="d"
+        Title="Formulario Proyecto" 
+        Height="650"
+        Width="600"
+        WindowStartupLocation="CenterOwner"
+    >
+    <!--<controls:ProWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <extensions:DesignOnlyResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>--><!--
+        
+    </controls:ProWindow.Resources>-->
+    <Grid Margin="15">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- CUI y Buscar -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="CUI *:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtCUI" Width="250" Margin="0,0,10,0"/>
+                    <Button Content="Buscar" Width="100" Click="Buscar_Click"/>
+                </StackPanel>
+
+                <!-- Nombre corto -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Nombre corto:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtNombreCorto" Width="400"/>
+                </StackPanel>
+
+                <!-- Nombre del proyecto -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Nombre del proyecto:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtNombreProyecto" Width="400"/>
+                </StackPanel>
+
+                <!-- Departamento -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Departamento:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtDepartamento" Width="400"/>
+                </StackPanel>
+
+                <!-- Provincia -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Provincia:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtProvincia" Width="400"/>
+                </StackPanel>
+
+                <!-- Distrito -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Distrito:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtDistrito" Width="400"/>
+                </StackPanel>
+
+                <!-- Resolución Gerencial -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Resolución Gerencial:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtResolucion" Width="400"/>
+                </StackPanel>
+
+                <!-- Fecha Aprobación -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Fecha de aprobación:" Width="150" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="dpFechaAprobacion" Width="250"/>
+                </StackPanel>
+
+                <!-- Costo inversión total -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Costo inversión total:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtCostoTotal" Width="200"/>
+                </StackPanel>
+
+                <!-- Costo PACRI PAC -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Costo PACRI PAC:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtCostoPAC" Width="200"/>
+                </StackPanel>
+
+                <!-- Estado del proyecto -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Estado del proyecto:" Width="150" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbEstadoProyecto" Width="200">
+                        <ComboBoxItem Content="En ejecución"/>
+                        <ComboBoxItem Content="Culminado"/>
+                        <ComboBoxItem Content="Suspendido"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Administrador de contratos -->
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                    <TextBlock Text="Administrador de contratos:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtAdministrador" Width="400"/>
+                </StackPanel>
+
+                <!-- Observaciones -->
+                <StackPanel Orientation="Vertical" Margin="0,5,0,5">
+                    <TextBlock Text="Observaciones:" Width="150"/>
+                    <TextBox x:Name="txtObservaciones" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+                </StackPanel>
+
+                <!-- Botones de acción -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button x:Name="btnGuardar" 
+                            Content="Guardar" 
+                            Width="100" 
+                            Margin="5" 
+                            Click="Guardar_Click"/>
+                    <Button Content="Cancelar" 
+                            Width="100" 
+                            Margin="5" 
+                            Click="Cancelar_Click"/>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</controls:ProWindow>

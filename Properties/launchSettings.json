@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "PACRIGIS": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\ArcGIS\\Pro\\bin\\ArcGISPro.exe",
+      "commandLineArgs": "\"C:\\proyectos\\aprx\\pacrigis\\pacrigis.aprx\"",
+      "workingDirectory": "C:\\proyectos\\aprx\\pacrigis"
+    }
+  }
+}

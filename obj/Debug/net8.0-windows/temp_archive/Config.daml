@@ -1,0 +1,47 @@
+﻿<ArcGIS defaultAssembly="PACRIGIS.dll" defaultNamespace="PACRIGIS" xmlns="http://schemas.esri.com/DADF/Registry" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///C:/Program%20Files/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
+  <AddInInfo id="{481fa52e-f4ae-4cc4-bcc4-9618c39e4273}" version="1.0" desktopVersion="3.1.41833">
+    <Name>PACRIGIS</Name>
+    <Description>PACRIGIS description</Description>
+    <Image>Images\AddinDesktop32.png</Image>
+    <Author>Jose Ch. Garcia</Author>
+    <Company>PACRI GIE</Company>
+    <Date>17/09/2025 21:50:35</Date>
+    <Subject>Gestion Predial</Subject>
+  </AddInInfo>
+  <modules>
+    <insertModule id="PACRIGIS_Module" className="Module1" autoLoad="true" caption="PACRIGIS">
+      <tabs>
+        <tab id="PACRIGIS_Tab1" caption="PACRIGIS" keytip="T1">
+          <group refID="PACRIGIS_GrupoProyecto" />
+		  <group refID="PACRIGIS_GrupoIdentificacion" />	
+        </tab>
+      </tabs>
+		<groups>
+			<group id="PACRIGIS_GrupoProyecto" caption="Proyecto" keytip="G1">
+				<button refID="PACRIGIS_RegistrarProyecto" size="large" />
+				<button refID="PACRIGIS_ProWindow1" size="large" />
+				<button refID="PACRIGIS_UI_Formularios_ProWindow1" size="large" />
+				
+			</group>
+			<group id="PACRIGIS_GrupoIdentificacion" caption="Identificacion" keytip="NCName">
+				<button refID="PACRIGIS_UI_Formularios_IdentificacionWindow" size="large" />
+			</group>
+		</groups>
+      <controls>
+        <button id="PACRIGIS_RegistrarProyecto" caption="Registrar Proyecto" className="PACRIGIS.UI.Ribbon.BtnRegistrarProyecto" loadOnClick="true" smallImage="pack://application:,,,/PACRIGIS;component/Images/GenericButtonBlue16.png" largeImage="pack://application:,,,/PACRIGIS;component/Images/GenericButtonBlue32.png">
+          <tooltip heading="Registrar Proyecto">
+				  Abrir formulario para registrar un proyecto
+			  </tooltip>
+        </button>
+        <button id="PACRIGIS_ProWindow1" caption="Editar Proyecto" className="PACRIGIS.UI.Ribbon.ShowProWindow1" loadOnClick="true" smallImage="pack://application:,,,/PACRIGIS;component/Images/GenericButtonPurple16.png" largeImage="pack://application:,,,/PACRIGIS;component/Images/GenericButtonPurple32.png">
+          <tooltip heading="ProWindow">
+				  Abrir ventana de proyecto
+			  </tooltip>
+        </button>
+        <button id="PACRIGIS_UI_Formularios_IdentificacionWindow" caption="IdentificacionWindow" className="PACRIGIS.UI.Formularios.ShowIdentificacionWindow" loadOnClick="true" smallImage="GenericButtonPurple16" largeImage="GenericButtonPurple32">
+          <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+        </button>
+      </controls>
+    </insertModule>
+  </modules>
+</ArcGIS>
