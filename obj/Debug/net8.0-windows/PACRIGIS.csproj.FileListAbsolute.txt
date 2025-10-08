@@ -16,3 +16,7 @@ C:\proyectos\pacrigis\obj\Debug\net8.0-windows\PACRIGIS.pdb
 C:\proyectos\pacrigis\obj\Debug\net8.0-windows\ref\PACRIGIS.dll
 C:\proyectos\pacrigis\obj\Debug\net8.0-windows\UI\Formularios\IdentificacionWindow.baml
 C:\proyectos\pacrigis\obj\Debug\net8.0-windows\UI\Formularios\IdentificacionWindow.g.cs
+C:\proyectos\pacrigis\obj\Debug\net8.0-windows\UI\DockPanes\PanelPACRISDockPane.g.cs
+C:\proyectos\pacrigis\obj\Debug\net8.0-windows\PACRIGIS_MarkupCompile.lref
+C:\proyectos\pacrigis\obj\Debug\net8.0-windows\UI\DockPanes\PanelPACRISDockPane.baml
+C:\proyectos\pacrigis\obj\Debug\net8.0-windows\PACRIGIS.sourcelink.json

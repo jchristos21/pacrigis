@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PACRIGIS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+75a39c7a5da815cb0fc84fd757fe8987451d1b38")]
 [assembly: System.Reflection.AssemblyProductAttribute("PACRIGIS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PACRIGIS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -238,7 +238,7 @@ namespace PACRIGIS.UI.Formularios {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/PACRIGIS;V1.0.0.0;component/ui/formularios/identificacionwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/PACRIGIS;component/ui/formularios/identificacionwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\..\UI\Formularios\IdentificacionWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

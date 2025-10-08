@@ -3,24 +3,32 @@
   "WorkspaceRootPath": "C:\\proyectos\\pacrigis\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\ui\\formularios\\identificacionwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:ui\\formularios\\identificacionwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\ui\\formularios\\identificacionwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:ui\\formularios\\identificacionwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\ui\\dockpanes\\panelpacrisdockpane.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:ui\\dockpanes\\panelpacrisdockpane.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\config.daml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
       "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:config.daml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\buttons\\btnabrirpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:buttons\\btnabrirpanel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\pacrigis.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:pacrigis.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\ui\\dockpanes\\panelpacrisdockpaneviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:ui\\dockpanes\\panelpacrisdockpaneviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\services\\listaspacrigis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:services\\listaspacrigis.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\ui\\formularios\\showidentificacionwindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:ui\\formularios\\showidentificacionwindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\ui\\formularios\\proyectowindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|solutionrelative:ui\\formularios\\proyectowindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7F9077E4-3874-423D-B26C-4269BBAD8A8A}|PACRIGIS.csproj|c:\\proyectos\\pacrigis\\ui\\formularios\\proyectowindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -34,79 +42,109 @@
       "DocumentGroups": [
         {
           "DockedHeight": 144,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PanelPACRISDockPane.xaml",
+              "DocumentMoniker": "C:\\proyectos\\pacrigis\\UI\\DockPanes\\PanelPACRISDockPane.xaml",
+              "RelativeDocumentMoniker": "UI\\DockPanes\\PanelPACRISDockPane.xaml",
+              "ToolTip": "C:\\proyectos\\pacrigis\\UI\\DockPanes\\PanelPACRISDockPane.xaml",
+              "RelativeToolTip": "UI\\DockPanes\\PanelPACRISDockPane.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-07T01:25:51.824Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BtnAbrirPanel.cs",
+              "DocumentMoniker": "C:\\proyectos\\pacrigis\\Buttons\\BtnAbrirPanel.cs",
+              "RelativeDocumentMoniker": "Buttons\\BtnAbrirPanel.cs",
+              "ToolTip": "C:\\proyectos\\pacrigis\\Buttons\\BtnAbrirPanel.cs",
+              "RelativeToolTip": "Buttons\\BtnAbrirPanel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-07T01:25:07.664Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "PACRIGIS",
+              "DocumentMoniker": "C:\\proyectos\\pacrigis\\PACRIGIS.csproj",
+              "RelativeDocumentMoniker": "PACRIGIS.csproj",
+              "ToolTip": "C:\\proyectos\\pacrigis\\PACRIGIS.csproj",
+              "RelativeToolTip": "PACRIGIS.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-10-07T01:24:05.054Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PanelPACRISDockPaneViewModel.cs",
+              "DocumentMoniker": "C:\\proyectos\\pacrigis\\UI\\DockPanes\\PanelPACRISDockPaneViewModel.cs",
+              "RelativeDocumentMoniker": "UI\\DockPanes\\PanelPACRISDockPaneViewModel.cs",
+              "ToolTip": "C:\\proyectos\\pacrigis\\UI\\DockPanes\\PanelPACRISDockPaneViewModel.cs",
+              "RelativeToolTip": "UI\\DockPanes\\PanelPACRISDockPaneViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-07T01:22:55.963Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ProyectoWindow.xaml",
+              "DocumentMoniker": "C:\\proyectos\\pacrigis\\UI\\Formularios\\ProyectoWindow.xaml",
+              "RelativeDocumentMoniker": "UI\\Formularios\\ProyectoWindow.xaml",
+              "ToolTip": "C:\\proyectos\\pacrigis\\UI\\Formularios\\ProyectoWindow.xaml",
+              "RelativeToolTip": "UI\\Formularios\\ProyectoWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-04T15:23:36.913Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "ListasPACRIGIS.cs",
               "DocumentMoniker": "C:\\proyectos\\pacrigis\\Services\\ListasPACRIGIS.cs",
               "RelativeDocumentMoniker": "Services\\ListasPACRIGIS.cs",
               "ToolTip": "C:\\proyectos\\pacrigis\\Services\\ListasPACRIGIS.cs",
               "RelativeToolTip": "Services\\ListasPACRIGIS.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAA7wD8AAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD8AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-30T03:03:04.975Z"
+              "WhenOpened": "2025-09-30T03:03:04.975Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "ProyectoWindow.xaml.cs",
               "DocumentMoniker": "C:\\proyectos\\pacrigis\\UI\\Formularios\\ProyectoWindow.xaml.cs",
               "RelativeDocumentMoniker": "UI\\Formularios\\ProyectoWindow.xaml.cs",
               "ToolTip": "C:\\proyectos\\pacrigis\\UI\\Formularios\\ProyectoWindow.xaml.cs",
               "RelativeToolTip": "UI\\Formularios\\ProyectoWindow.xaml.cs",
-              "ViewState": "AgIAAHwAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T22:48:43.554Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Config.daml",
-              "DocumentMoniker": "C:\\proyectos\\pacrigis\\Config.daml",
-              "RelativeDocumentMoniker": "Config.daml",
-              "ToolTip": "C:\\proyectos\\pacrigis\\Config.daml",
-              "RelativeToolTip": "Config.daml",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2025-09-29T20:25:27.194Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ShowIdentificacionWindow.cs",
-              "DocumentMoniker": "C:\\proyectos\\pacrigis\\UI\\Formularios\\ShowIdentificacionWindow.cs",
-              "RelativeDocumentMoniker": "UI\\Formularios\\ShowIdentificacionWindow.cs",
-              "ToolTip": "C:\\proyectos\\pacrigis\\UI\\Formularios\\ShowIdentificacionWindow.cs",
-              "RelativeToolTip": "UI\\Formularios\\ShowIdentificacionWindow.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T20:25:25.167Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "IdentificacionWindow.xaml.cs",
-              "DocumentMoniker": "C:\\proyectos\\pacrigis\\UI\\Formularios\\IdentificacionWindow.xaml.cs",
-              "RelativeDocumentMoniker": "UI\\Formularios\\IdentificacionWindow.xaml.cs",
-              "ToolTip": "C:\\proyectos\\pacrigis\\UI\\Formularios\\IdentificacionWindow.xaml.cs",
-              "RelativeToolTip": "UI\\Formularios\\IdentificacionWindow.xaml.cs",
-              "ViewState": "AgIAAEcBAAAAAAAAAAAAwCUCAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-29T20:24:59.861Z",
+              "WhenOpened": "2025-09-29T22:48:43.554Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "IdentificacionWindow.xaml",
-              "DocumentMoniker": "C:\\proyectos\\pacrigis\\UI\\Formularios\\IdentificacionWindow.xaml",
-              "RelativeDocumentMoniker": "UI\\Formularios\\IdentificacionWindow.xaml",
-              "ToolTip": "C:\\proyectos\\pacrigis\\UI\\Formularios\\IdentificacionWindow.xaml",
-              "RelativeToolTip": "UI\\Formularios\\IdentificacionWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-09-29T20:24:57.517Z"
+              "Title": "Config.daml",
+              "DocumentMoniker": "C:\\proyectos\\pacrigis\\Config.daml",
+              "RelativeDocumentMoniker": "Config.daml",
+              "ToolTip": "C:\\proyectos\\pacrigis\\Config.daml",
+              "RelativeToolTip": "Config.daml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-09-29T20:25:27.194Z",
+              "EditorCaption": ""
             }
           ]
         }
