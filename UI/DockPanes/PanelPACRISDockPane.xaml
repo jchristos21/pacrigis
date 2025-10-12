@@ -2,128 +2,1146 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"   
-             xmlns:ui="clr-namespace:PACRIGIS.UI.DockPanes"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
-             xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
              mc:Ignorable="d" 
-             d:DesignHeight="300" d:DesignWidth="300"
-             d:DataContext="{d:DesignInstance Type=ui:PanelPACRISDockPaneViewModel}">
- 
-  <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto"/>
-      <RowDefinition Height="*"/>
-    </Grid.RowDefinitions>
-    <DockPanel Grid.Row="0" LastChildFill="true" KeyboardNavigation.TabNavigation="Local" Height="30">
-      <TextBlock Text="{Binding Heading}" >
-        <TextBlock.ToolTip>
-          <WrapPanel Orientation="Vertical" MaxWidth="300">
-            <TextBlock Text="{Binding Heading}" TextWrapping="Wrap"/>
-          </WrapPanel>
-        </TextBlock.ToolTip>
-      </TextBlock>
-    </DockPanel>
-        <!-- Contenedor de Tabs -->
-        <TabControl>
+             d:DesignHeight="700" d:DesignWidth="450"
+             d:DataContext="{Binding Path=ui.DockPanes.PanelPACRISDockPaneViewModel}"
+             >
 
-            <!-- Tab General -->
+    <UserControl.Resources>
+        
+        <ResourceDictionary>
+            <!--<ResourceDictionary.MergedDictionaries>
+                <extensions:DesignOnlyResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
+            </ResourceDictionary.MergedDictionaries>-->
+
+            <!-- Convertidor de visibilidad -->
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+            <Style TargetType="TabItem">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Padding" Value="15,8"/>
+                <Setter Property="Background" Value="#2D2D30"/>
+                <Setter Property="Foreground" Value="#E0E0E0"/>
+                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="BorderThickness" Value="0,0,1,0"/>
+
+                <!--<Style.Triggers>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="#2D2D30"/>
+                        <Setter Property="Foreground" Value="#FFFFFF"/>
+                    </Trigger>
+
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#3E3E42"/>
+                    </Trigger>
+                </Style.Triggers>-->
+            </Style>
+
+            <!-- Estilos de Encabezado -->
+            <Style x:Key="HeaderTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="#007ACC"/>
+                <Setter Property="Margin" Value="0,15,0,8"/>
+            </Style>
+
+            <Style x:Key="SeparatorStyle" TargetType="Separator">
+                <Setter Property="Margin" Value="0,0,0,10"/>
+                <Setter Property="Background" Value="#3F3F46"/>
+            </Style>
+
+            <!-- Estilos para Labels -->
+            <Style x:Key="LabelStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Margin" Value="0,0,0,4"/>
+                <Setter Property="Foreground" Value="#E0E0E0"/>
+            </Style>
+
+            <!-- Estilos para controles SIN BasedOn -->
+            <Style x:Key="TextBoxStyle" TargetType="TextBox">
+                <Setter Property="Margin" Value="0,0,0,12"/>
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="Padding" Value="6,4"/>
+                <Setter Property="Background" Value="#1E1E1E"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
+                <Setter Property="Margin" Value="0,0,0,12"/>
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="Background" Value="#1E1E1E"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <Style x:Key="DatePickerStyle" TargetType="DatePicker">
+                <Setter Property="Margin" Value="0,0,0,12"/>
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="Background" Value="#1E1E1E"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <Style x:Key="ButtonStyle" TargetType="Button">
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="Padding" Value="15,5"/>
+                <Setter Property="MinWidth" Value="90"/>
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="Background" Value="#3F3F46"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+
+            <!-- Estilos para Badges -->
+            <Style x:Key="BadgeStyle" TargetType="Border">
+                <Setter Property="Padding" Value="8,3"/>
+                <Setter Property="CornerRadius" Value="3"/>
+                <Setter Property="Margin" Value="5,0,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <!-- Estilos para Cards -->
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="Background" Value="#252526"/>
+                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="3"/>
+                <Setter Property="Padding" Value="12"/>
+                <Setter Property="Margin" Value="0,0,0,10"/>
+            </Style>
+
+            <!-- Estilos para Info/Warning Boxes -->
+            <Style x:Key="InfoBoxStyle" TargetType="Border">
+                <Setter Property="Background" Value="#1A007ACC"/>
+                <Setter Property="BorderBrush" Value="#007ACC"/>
+                <Setter Property="BorderThickness" Value="3,0,0,0"/>
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="CornerRadius" Value="2"/>
+                <Setter Property="Margin" Value="0,10,0,0"/>
+            </Style>
+
+            <Style x:Key="WarningBoxStyle" TargetType="Border">
+                <Setter Property="Background" Value="#1ACA5010"/>
+                <Setter Property="BorderBrush" Value="#CA5010"/>
+                <Setter Property="BorderThickness" Value="3,0,0,0"/>
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="CornerRadius" Value="2"/>
+                <Setter Property="Margin" Value="0,10,0,0"/>
+            </Style>
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" 
+                Background="#007ACC"
+                BorderBrush="#005A9E"
+                Padding="15,12"
+                BorderThickness="0,0,0,1">
+            <StackPanel>
+                <TextBlock Text="PANEL PACRIGIS" 
+                           FontSize="16" 
+                           FontWeight="SemiBold"
+                           Foreground="White"/>
+                <TextBlock FontSize="11" 
+                           FontStyle="Italic"
+                           Foreground="White"
+                           Opacity="0.9"
+                           Margin="0,3,0,0">
+                    <Run Text="Predio: "/>
+                    <Run Text="{Binding PredioActual.CodigoPredio, FallbackValue='15-01-001-001'}"/>
+                    <Run Text=" - Distrito "/>
+                    <Run Text="{Binding PredioActual.Distrito, FallbackValue='San Juan, Lima'}"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- CONTENIDO CON TABS -->
+        <TabControl Grid.Row="1" 
+                    SelectedIndex="{Binding TabSeleccionado, Mode=TwoWay}">
+
+            <TabControl.Resources>
+                <!-- Estilo para TabItem basado en Esri -->
+                <Style TargetType="TabItem">
+                    <Setter Property="Background" Value="#2D2D30"/>
+                    <Setter Property="Foreground" Value="#E0E0E0"/>
+                    <Setter Property="BorderBrush" Value="#3F3F46"/>
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="Padding" Value="15,8"/>
+
+                    <!--<Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#3E3E42"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                        </Trigger>
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#3E3E42"/>
+                        </Trigger>
+                    </Style.Triggers>-->
+                </Style>
+            </TabControl.Resources>
+
+            <!-- Panel de pestañas con scroll horizontal -->
+            <TabControl.Template>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid ClipToBounds="True">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Cabecera: TabPanel real (genera los headers) -->
+                        <Border Grid.Row="0"
+                                Background="#2D2D30"
+                                BorderBrush="#3F3F46"
+                                BorderThickness="0,0,0,1">
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                            VerticalScrollBarVisibility="Disabled"
+                                            CanContentScroll="False"
+                                            Focusable="False">
+                            <!-- Importante: mantener TabPanel con IsItemsHost -->
+                            <TabPanel x:Name="HeaderPanel"
+                                    Background="Transparent"
+                                    IsItemsHost="True"
+                                    KeyboardNavigation.TabNavigation="Local"/>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!-- Contenido seleccionado -->
+                        <Border Grid.Row="1" Background="#1E1E1E">
+                            <ContentPresenter x:Name="PART_SelectedContentHost"
+                          ContentSource="SelectedContent"/>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </TabControl.Template>
+
+            <!-- TAB 0: GENERAL -->
             <TabItem Header="General">
-                <StackPanel Margin="10">
-                    <TextBlock Text="Código Predio:" FontWeight="Bold"/>
-                    <TextBox Text="{Binding Predio.codigo_predio, Mode=TwoWay}" Margin="0,4,0,8"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                              Padding="15,10"
+                              Background="#2D2D30">
+                    <StackPanel>
 
-                    <TextBlock Text="Condición Jurídica:" FontWeight="Bold"/>
-                    <TextBox Text="{Binding Predio.condi_juridica, Mode=TwoWay}" Margin="0,4,0,8"/>
+                        <!-- INFORMACIÓN BÁSICA -->
+                        <TextBlock Text="INFORMACIÓN BÁSICA" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
 
-                    <TextBlock Text="Partida Registral:" FontWeight="Bold"/>
-                    <TextBox Text="{Binding Predio.partida_registral, Mode=TwoWay}" Margin="0,4,0,8"/>
+                        <TextBlock Text="Código Predio *" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.CodigoPredio, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Ejemplo: 15-01-001-001"/>
 
-                    <TextBlock Text="Progresiva Inicial:" FontWeight="Bold"/>
-                    <TextBox Text="{Binding Predio.progresiva_inicial, Mode=TwoWay}" Margin="0,4,0,8"/>
+                        <TextBlock Text="Código Afectado" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.CodAfectado, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Código de área afectada"/>
 
-                    <TextBlock Text="Progresiva Final:" FontWeight="Bold"/>
-                    <TextBox Text="{Binding Predio.progresiva_final, Mode=TwoWay}" Margin="0,4,0,8"/>
-                </StackPanel>
-            </TabItem>
+                        <!-- UBICACIÓN GEOGRÁFICA -->
+                        <TextBlock Text="UBICACIÓN GEOGRÁFICA" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
 
-            <!-- Tab Propietarios -->
-            <TabItem Header="Propietarios">
-                <DockPanel>
-                    <Button Content="➕ Agregar Propietario" DockPanel.Dock="Top" Margin="4"/>
-                    <ListView ItemsSource="{Binding Propietarios}" Margin="4">
-                        <ListView.View>
-                            <GridView>
-                                <GridViewColumn Header="Nombre" DisplayMemberBinding="{Binding Nombre}" Width="150"/>
-                                <GridViewColumn Header="DNI/RUC" DisplayMemberBinding="{Binding Documento}" Width="100"/>
-                                <GridViewColumn Header="Condición" DisplayMemberBinding="{Binding Condicion}" Width="120"/>
-                            </GridView>
-                        </ListView.View>
-                    </ListView>
-                </DockPanel>
-            </TabItem>
+                        <TextBlock Text="Departamento *" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox ItemsSource="{Binding ListaDepartamentos}"
+                                  SelectedItem="{Binding PredioActual.Departamento, Mode=TwoWay}"
+                                  Style="{StaticResource ComboBoxStyle}"/>
 
-            <!-- Tab Tasación -->
-            <TabItem Header="Tasación">
-                <DockPanel>
-                    <Button Content="➕ Nueva Tasación" DockPanel.Dock="Top" Margin="4"/>
-                    <DataGrid ItemsSource="{Binding Tasaciones}" AutoGenerateColumns="False" Margin="4">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Fecha" Binding="{Binding Fecha}" Width="100"/>
-                            <DataGridTextColumn Header="Valor (S/.)" Binding="{Binding Valor}" Width="100"/>
-                            <DataGridTextColumn Header="Perito" Binding="{Binding Perito}" Width="150"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </DockPanel>
-            </TabItem>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-            <!-- Tab Pagos -->
-            <TabItem Header="Pagos">
-                <DockPanel>
-                    <Button Content="➕ Registrar Pago" DockPanel.Dock="Top" Margin="4"/>
-                    <DataGrid ItemsSource="{Binding Pagos}" AutoGenerateColumns="False" Margin="4">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Fecha" Binding="{Binding Fecha}" Width="100"/>
-                            <DataGridTextColumn Header="Monto (S/.)" Binding="{Binding Monto}" Width="100"/>
-                            <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="100"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </DockPanel>
-            </TabItem>
-
-            <!-- Tab Saneamiento -->
-            <TabItem Header="Saneamiento">
-                <StackPanel Margin="10">
-                    <TextBlock Text="Estado Registral:" FontWeight="Bold"/>
-                    <TextBox Text="{Binding Predio.estado_expediente, Mode=TwoWay}" Margin="0,4,0,8"/>
-
-                    <TextBlock Text="Observaciones:" FontWeight="Bold"/>
-                    <TextBox Text="{Binding Predio.observaciones, Mode=TwoWay}" Height="80" TextWrapping="Wrap" AcceptsReturn="True"/>
-                </StackPanel>
-            </TabItem>
-
-            <!-- Tab Documentos -->
-            <TabItem Header="Documentos">
-                <DockPanel>
-                    <Button Content="📂 Adjuntar Documento" DockPanel.Dock="Top" Margin="4"/>
-                    <ListBox ItemsSource="{Binding Documentos}" Margin="4"/>
-                </DockPanel>
-            </TabItem>
-
-            <!-- Tab Timeline -->
-            <TabItem Header="Timeline">
-                <ItemsControl ItemsSource="{Binding Timeline}" Margin="10">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal" Margin="2">
-                                <TextBlock Text="{Binding Fecha}" Width="100" FontWeight="Bold"/>
-                                <TextBlock Text="{Binding Evento}" Margin="8,0,0,0"/>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Provincia *" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{Binding ListaProvincias}"
+                                          SelectedItem="{Binding PredioActual.Provincia, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          IsEnabled="{Binding TieneProvincias}"/>
                             </StackPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Distrito *" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{Binding ListaDistritos}"
+                                          SelectedItem="{Binding PredioActual.Distrito, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          IsEnabled="{Binding TieneDistritos}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Sector" Style="{StaticResource LabelStyle}"/>
+                                <TextBox Text="{Binding PredioActual.Sector, Mode=TwoWay}" 
+                                         Style="{StaticResource TextBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Manzana" Style="{StaticResource LabelStyle}"/>
+                                <TextBox Text="{Binding PredioActual.Manzana, Mode=TwoWay}" 
+                                         Style="{StaticResource TextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Lote" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.Lote, Mode=TwoWay}" 
+                                 Style="{StaticResource TextBoxStyle}"/>
+
+                        <!-- DATOS DE IDENTIFICACIÓN -->
+                        <TextBlock Text="DATOS DE IDENTIFICACIÓN" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <TextBlock Text="Nombre/Razón Social" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.NombreRazonSocial, Mode=TwoWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Nombre completo o razón social"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Tipo de Predio" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{Binding ListaTipoPredio}"
+                                          SelectedItem="{Binding PredioActual.TipoPredio, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Condición Jurídica" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{Binding ListaCondicionJuridica}"
+                                          SelectedItem="{Binding PredioActual.CondicionJuridica, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Naturaleza del Titular" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox ItemsSource="{Binding ListaNaturalezaTitular}"
+                                  SelectedItem="{Binding PredioActual.NaturalezaTitular, Mode=TwoWay}"
+                                  Style="{StaticResource ComboBoxStyle}"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Inscrito en Registros" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{Binding ListaInscritoRegistros}"
+                                          SelectedItem="{Binding PredioActual.InscritoRegistros, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Partida Registral" Style="{StaticResource LabelStyle}"/>
+                                <TextBox Text="{Binding PredioActual.PartidaRegistral, Mode=TwoWay}" 
+                                         Style="{StaticResource TextBoxStyle}"
+                                         ToolTip="Número de partida"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- PROGRESIVAS -->
+                        <TextBlock Text="PROGRESIVAS" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Progresiva Inicial" Style="{StaticResource LabelStyle}"/>
+                                <TextBox Text="{Binding PredioActual.ProgresivaInicial, Mode=TwoWay}" 
+                                         Style="{StaticResource TextBoxStyle}"
+                                         ToolTip="Ejemplo: 3+250"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Progresiva Final" Style="{StaticResource LabelStyle}"/>
+                                <TextBox Text="{Binding PredioActual.ProgresivaFinal, Mode=TwoWay}" 
+                                         Style="{StaticResource TextBoxStyle}"
+                                         ToolTip="Ejemplo: 3+380"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Lado Carretera" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox ItemsSource="{Binding ListaLadoCarretera}"
+                                  SelectedItem="{Binding PredioActual.LadoCarretera, Mode=TwoWay}"
+                                  Style="{StaticResource ComboBoxStyle}"/>
+
+                        <!-- ÁREAS Y AFECTACIÓN -->
+                        <TextBlock Text="ÁREAS Y AFECTACIÓN" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <TextBlock Text="Área Matriz (m²)" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.AreaMatrizM2, Mode=TwoWay, StringFormat=N2, UpdateSourceTrigger=PropertyChanged}" 
+                                 Style="{StaticResource TextBoxStyle}"/>
+
+                        <TextBlock Text="Área Afectada (m²)" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.AreaAfectadaM2, Mode=TwoWay, StringFormat=N2, UpdateSourceTrigger=PropertyChanged}" 
+                                 Style="{StaticResource TextBoxStyle}"/>
+
+                        <TextBlock Style="{StaticResource LabelStyle}">
+                            <Run Text="Área Remanente (m²)"/>
+                            <Run Text=" "/>
+                        </TextBlock>
+                        <Border Style="{StaticResource BadgeStyle}" 
+                                Background="#005A9E" 
+                                HorizontalAlignment="Left" 
+                                Margin="0,0,0,4">
+                            <TextBlock Text="Auto" 
+                                       FontSize="10" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White"/>
+                        </Border>
+                        <TextBox Text="{Binding PredioActual.AreaRemanenteM2, StringFormat=N2, Mode=OneWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 IsReadOnly="True"
+                                 Background="{DynamicResource Esri_BackgroundDisabledBrush}"/>
+
+                        <TextBlock Style="{StaticResource LabelStyle}">
+                            <Run Text="Porcentaje Afectación (%)"/>
+                            <Run Text=" "/>
+                        </TextBlock>
+                        <Border Style="{StaticResource BadgeStyle}" 
+                                Background="#005A9E" 
+                                HorizontalAlignment="Left" 
+                                Margin="0,0,0,4">
+                            <TextBlock Text="Auto" 
+                                       FontSize="10" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White"/>
+                        </Border>
+                        <TextBox Text="{Binding PredioActual.PorcentajeAfectacion, StringFormat=N2, Mode=OneWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 IsReadOnly="True"
+                                 Background="{DynamicResource Esri_BackgroundDisabledBrush}"/>
+
+                        <Border Background="#0E639C" 
+                                Padding="10" 
+                                CornerRadius="3" 
+                                Margin="0,5,0,0">
+                            <TextBlock FontSize="13" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White"
+                                       TextWrapping="Wrap">
+                                <Run Text="✓ Afectación: "/>
+                                <Run Text="{Binding PredioActual.PorcentajeAfectacion, StringFormat=N2, FallbackValue='14.78'}"/>
+                                <Run Text="% del predio matriz"/>
+                            </TextBlock>
+                        </Border>
+
+                        <Border Style="{StaticResource InfoBoxStyle}">
+                            <TextBlock FontSize="12" 
+                                       TextWrapping="Wrap" 
+                                       Foreground="#005e95">
+                                <Run Text="💡 Los campos marcados con "/>
+                                <Run Text="*" Foreground="#FF6B6B" FontWeight="Bold"/>
+                                <Run Text=" son obligatorios. Las áreas remanente y porcentaje se calculan automáticamente."/>
+                            </TextBlock>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 1: PROPIETARIOS -->
+            <TabItem Header="Propietarios">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                              Padding="15,10">
+                    <StackPanel>
+
+                        <TextBlock Text="PROPIETARIOS REGISTRADOS" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <!-- Card Propietario 1 -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Juan Carlos Pérez García" 
+                                               FontWeight="SemiBold" 
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                    <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
+                                        <TextBlock Text="Propietario Principal" 
+                                                   FontSize="10" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Margin="0,5,0,0">
+                                    <Run Text="DNI: 12345678 | Participación: 60%"/>
+                                </TextBlock>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}">
+                                    <Run Text="📞 987654321 | 📧 juan.perez@email.com"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Card Propietario 2 -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="María Elena Rojas Vega" 
+                                               FontWeight="SemiBold" 
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                    <Border Style="{StaticResource BadgeStyle}" Background="#CA5010">
+                                        <TextBlock Text="Copropietario" 
+                                                   FontSize="10" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Margin="0,5,0,0">
+                                    <Run Text="DNI: 87654321 | Participación: 40%"/>
+                                </TextBlock>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}">
+                                    <Run Text="📞 912345678 | 📧 maria.rojas@email.com"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="+ Agregar Propietario" 
+                                Background="#0E7D0E" 
+                                Foreground="White" 
+                                Command="{Binding CmdAgregarPropietario}"
+                                Style="{StaticResource ButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,10,0,0"/>
+
+                        <Border Style="{StaticResource WarningBoxStyle}">
+                            <TextBlock FontSize="12" 
+                                       Foreground="{DynamicResource Esri_TextControlBrush}"
+                                       TextWrapping="Wrap">
+                                <Run Text="⚠️ El total de participación debe sumar 100%. Actualmente: 100%"/>
+                            </TextBlock>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: TASACIÓN -->
+            <TabItem Header="Tasación">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                              Padding="15,10">
+                    <StackPanel>
+
+                        <TextBlock Text="HISTORIAL DE TASACIONES" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <!-- Card Tasación -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Tasación #001" 
+                                               FontWeight="SemiBold" 
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                    <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
+                                        <TextBlock Text="Aprobada" 
+                                                   FontSize="10" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Margin="0,5,0,0">
+                                    <Run Text="Perito: Ing. Roberto Sánchez | Fecha: 15/08/2024"/>
+                                </TextBlock>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}">
+                                    <Run Text="Valor Comercial: S/ 125,450.00"/>
+                                </TextBlock>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}">
+                                    <Run Text="Informe: TASA-2024-085"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="+ Nueva Tasación" 
+                                Background="#0E7D0E" 
+                                Foreground="White" 
+                                Command="{Binding CmdNuevaTasacion}"
+                                Style="{StaticResource ButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,10,0,0"/>
+
+                        <TextBlock Text="DETALLES DE ÚLTIMA TASACIÓN" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <TextBlock Text="Valor Comercial Total" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="S/ 125,450.00" 
+                                 IsReadOnly="True"
+                                 Style="{StaticResource TextBoxStyle}"
+                                 Background="{DynamicResource Esri_BackgroundDisabledBrush}"/>
+
+                        <TextBlock Text="Valor por m²" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="S/ 997.61" 
+                                 IsReadOnly="True"
+                                 Style="{StaticResource TextBoxStyle}"
+                                 Background="{DynamicResource Esri_BackgroundDisabledBrush}"/>
+
+                        <TextBlock Text="Estado Transacción" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox Style="{StaticResource ComboBoxStyle}">
+                            <ComboBoxItem Content="Aprobada" IsSelected="True"/>
+                            <ComboBoxItem Content="En Revisión"/>
+                            <ComboBoxItem Content="Observada"/>
+                        </ComboBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 3: PAGOS -->
+            <TabItem Header="Pagos">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                              Padding="15,10">
+                    <StackPanel>
+
+                        <TextBlock Text="RESUMEN DE PAGOS" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <Border Background="#0E7D0E" Padding="10" CornerRadius="3" Margin="0,0,0,8">
+                            <TextBlock Text="Monto Total: S/ 125,450.00" 
+                                       FontSize="13" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White"/>
+                        </Border>
+
+                        <Border Background="#CA5010" Padding="10" CornerRadius="3" Margin="0,0,0,8">
+                            <TextBlock Text="Adelanto (30%): S/ 37,635.00" 
+                                       FontSize="13" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White"/>
+                        </Border>
+
+                        <Border Background="#005A9E" Padding="10" CornerRadius="3" Margin="0,0,0,8">
+                            <TextBlock Text="Saldo Pendiente: S/ 87,815.00" 
+                                       FontSize="13" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White"/>
+                        </Border>
+
+                        <TextBlock Text="CERTIFICADOS Y RESOLUCIONES" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <TextBlock Text="Fecha Certificación" Style="{StaticResource LabelStyle}"/>
+                        <DatePicker SelectedDate="{Binding FechaCertificacion, Mode=TwoWay}" 
+                                    Style="{StaticResource DatePickerStyle}"/>
+
+                        <TextBlock Text="N° Informe Certificación" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding NumeroInformeCertificacion, Mode=TwoWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Número de informe"/>
+
+                        <TextBlock Text="N° Resolución" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding NumeroResolucion, Mode=TwoWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Número de resolución"/>
+
+                        <TextBlock Text="Fecha Emisión Resolución" Style="{StaticResource LabelStyle}"/>
+                        <DatePicker SelectedDate="{Binding FechaEmisionResolucion, Mode=TwoWay}" 
+                                    Style="{StaticResource DatePickerStyle}"/>
+
+                        <Border Style="{StaticResource InfoBoxStyle}">
+                            <TextBlock FontSize="12" 
+                                       TextWrapping="Wrap" 
+                                       Foreground="{DynamicResource Esri_TextControlBrush}">
+                                <Run Text="ℹ️ El pago se realizará en 2 cuotas: adelanto (30%) y saldo (70%) tras saneamiento."/>
+                            </TextBlock>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 4: SANEAMIENTO -->
+            <TabItem Header="Saneamiento">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                              Padding="15,10">
+                    <StackPanel>
+
+                        <TextBlock Text="DATOS DE SANEAMIENTO REGISTRAL" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <TextBlock Text="Estado Saneamiento" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox SelectedItem="{Binding EstadoSaneamiento, Mode=TwoWay}" 
+                                  Style="{StaticResource ComboBoxStyle}">
+                            <ComboBoxItem Content="Seleccionar..."/>
+                            <ComboBoxItem Content="En Proceso" IsSelected="True"/>
+                            <ComboBoxItem Content="Observado"/>
+                            <ComboBoxItem Content="Culminado"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Oficina Registral" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox SelectedItem="{Binding OficinaRegistral, Mode=TwoWay}" 
+                                  Style="{StaticResource ComboBoxStyle}">
+                            <ComboBoxItem Content="Seleccionar..."/>
+                            <ComboBoxItem Content="Lima" IsSelected="True"/>
+                            <ComboBoxItem Content="Callao"/>
+                            <ComboBoxItem Content="Cusco"/>
+                        </ComboBox>
+
+                        <TextBlock Text="N° Expediente Saneamiento" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding NumeroExpedienteSaneamiento, Mode=TwoWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Número de expediente"/>
+
+                        <TextBlock Text="Título de Ingreso" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding TituloIngreso, Mode=TwoWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Tipo de título"/>
+
+                        <TextBlock Text="Fecha Ingreso Registros" Style="{StaticResource LabelStyle}"/>
+                        <DatePicker SelectedDate="{Binding FechaIngresoRegistros, Mode=TwoWay}" 
+                                    Style="{StaticResource DatePickerStyle}"/>
+
+                        <TextBlock Text="Partida PVD (Nueva)" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PartidaPVD, Mode=TwoWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Nueva partida registral"/>
+
+                        <TextBlock Text="Área Inscrita (m²)" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding AreaInscrita, Mode=TwoWay, StringFormat=N2}" 
+                                 Style="{StaticResource TextBoxStyle}"/>
+
+                        <TextBlock Text="CUS SINABIP" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding CUSSINABIP, Mode=TwoWay}" 
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Código SINABIP"/>
+
+                        <Border Style="{StaticResource InfoBoxStyle}">
+                            <TextBlock FontSize="12" 
+                                       TextWrapping="Wrap" 
+                                       Foreground="{DynamicResource Esri_TextControlBrush}">
+                                <Run Text="📋 El saneamiento registral permite inscribir el área expropiada a nombre de Provías Descentralizado."/>
+                            </TextBlock>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 5: DOCUMENTOS -->
+            <TabItem Header="Documentos">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                              Padding="15,10">
+                    <StackPanel>
+
+                        <TextBlock Text="DOCUMENTOS ADJUNTOS (5)" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <!-- Documento 1 -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📄 Ficha Técnica.pdf" 
+                                               FontWeight="SemiBold" 
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                    <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
+                                        <TextBlock Text="1.2 MB" 
+                                                   FontSize="10" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Margin="0,5,0,0">
+                                    <Run Text="Subido: 12/08/2024 | Usuario: jgarcia"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Documento 2 -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📄 Plano Catastral.dwg" 
+                                               FontWeight="SemiBold" 
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                    <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
+                                        <TextBlock Text="3.5 MB" 
+                                                   FontSize="10" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Margin="0,5,0,0">
+                                    <Run Text="Subido: 15/08/2024 | Usuario: mrodriguez"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Documento 3 -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📄 Informe Tasación.pdf" 
+                                               FontWeight="SemiBold" 
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                    <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
+                                        <TextBlock Text="2.8 MB" 
+                                                   FontSize="10" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Margin="0,5,0,0">
+                                    <Run Text="Subido: 20/08/2024 | Usuario: rsanchez"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Documento 4 -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📷 Foto Campo 001.jpg" 
+                                               FontWeight="SemiBold" 
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                    <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
+                                        <TextBlock Text="4.2 MB" 
+                                                   FontSize="10" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Margin="0,5,0,0">
+                                    <Run Text="Subido: 10/08/2024 | Usuario: jgarcia"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Documento 5 -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📄 Certificado Posesión.pdf" 
+                                               FontWeight="SemiBold" 
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                    <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
+                                        <TextBlock Text="850 KB" 
+                                                   FontSize="10" 
+                                                   FontWeight="SemiBold" 
+                                                   Foreground="White"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="11" 
+                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Margin="0,5,0,0">
+                                    <Run Text="Subido: 25/09/2024 | Usuario: alopez"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="+ Adjuntar Documento" 
+                                Background="#0E7D0E" 
+                                Foreground="White" 
+                                Command="{Binding CmdAdjuntarDocumento}"
+                                Style="{StaticResource ButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,10,0,0"/>
+
+                        <Border Style="{StaticResource WarningBoxStyle}">
+                            <TextBlock FontSize="12" 
+                                       TextWrapping="Wrap" 
+                                       Foreground="{DynamicResource Esri_TextControlBrush}">
+                                <Run Text="📎 Formatos permitidos: PDF, DWG, JPG, PNG, XLSX. Máximo 10 MB por archivo."/>
+                            </TextBlock>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 6: TIMELINE -->
+            <TabItem Header="Timeline">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                              Padding="15,10">
+                    <StackPanel>
+
+                        <TextBlock Text="CRONOGRAMA PACRI" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <!-- Timeline Container -->
+                        <Grid Margin="0,10,0,0">
+                            <Border Width="2" 
+                                    Background="{DynamicResource Esri_BorderBrush}" 
+                                    HorizontalAlignment="Left" 
+                                    Margin="10,0,0,0"/>
+
+                            <StackPanel Margin="30,0,0,0">
+
+                                <!-- Timeline Item 1 - Completado -->
+                                <Grid Margin="0,0,0,20">
+                                    <Ellipse Width="12" 
+                                             Height="12" 
+                                             Fill="#0E7D0E" 
+                                             HorizontalAlignment="Left" 
+                                             Margin="-24,5,0,0"
+                                             Stroke="{DynamicResource Esri_BackgroundHoverBrush}" 
+                                             StrokeThickness="2"/>
+                                    <StackPanel>
+                                        <TextBlock Text="10/08/2024" 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="✓ Identificación" FontWeight="SemiBold"/>
+                                            <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
+                                                <TextBlock Text="Completado" 
+                                                           FontSize="10" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="White"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="Inspección de campo realizada. Ficha técnica aprobada." 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                   TextWrapping="Wrap" 
+                                                   Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Timeline Item 2 - Completado -->
+                                <Grid Margin="0,0,0,20">
+                                    <Ellipse Width="12" 
+                                             Height="12" 
+                                             Fill="#0E7D0E" 
+                                             HorizontalAlignment="Left" 
+                                             Margin="-24,5,0,0"
+                                             Stroke="{DynamicResource Esri_BackgroundHoverBrush}" 
+                                             StrokeThickness="2"/>
+                                    <StackPanel>
+                                        <TextBlock Text="15/08/2024" 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="✓ Tasación" FontWeight="SemiBold"/>
+                                            <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
+                                                <TextBlock Text="Completado" 
+                                                           FontSize="10" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="White"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="Informe de tasación N° TASA-2024-085. Valor: S/ 125,450.00" 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                   TextWrapping="Wrap" 
+                                                   Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Timeline Item 3 - Completado -->
+                                <Grid Margin="0,0,0,20">
+                                    <Ellipse Width="12" 
+                                             Height="12" 
+                                             Fill="#0E7D0E" 
+                                             HorizontalAlignment="Left" 
+                                             Margin="-24,5,0,0"
+                                             Stroke="{DynamicResource Esri_BackgroundHoverBrush}" 
+                                             StrokeThickness="2"/>
+                                    <StackPanel>
+                                        <TextBlock Text="05/09/2024" 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="✓ Negociación" FontWeight="SemiBold"/>
+                                            <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
+                                                <TextBlock Text="Completado" 
+                                                           FontSize="10" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="White"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="Acuerdo firmado. Propietario acepta monto de tasación." 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                   TextWrapping="Wrap" 
+                                                   Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Timeline Item 4 - En Proceso -->
+                                <Grid Margin="0,0,0,20">
+                                    <Ellipse Width="12" 
+                                             Height="12" 
+                                             Fill="#007ACC" 
+                                             HorizontalAlignment="Left" 
+                                             Margin="-24,5,0,0"
+                                             Stroke="{DynamicResource Esri_BackgroundHoverBrush}" 
+                                             StrokeThickness="2"/>
+                                    <StackPanel>
+                                        <TextBlock Text="20/09/2024" 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="⏳ Pago" FontWeight="SemiBold"/>
+                                            <Border Style="{StaticResource BadgeStyle}" Background="#CA5010">
+                                                <TextBlock Text="En Proceso" 
+                                                           FontSize="10" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="White"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="Adelanto pagado. Pendiente saldo tras saneamiento." 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                   TextWrapping="Wrap" 
+                                                   Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Timeline Item 5 - En Proceso -->
+                                <Grid Margin="0,0,0,20">
+                                    <Ellipse Width="12" 
+                                             Height="12" 
+                                             Fill="#007ACC" 
+                                             HorizontalAlignment="Left" 
+                                             Margin="-24,5,0,0"
+                                             Stroke="{DynamicResource Esri_BackgroundHoverBrush}" 
+                                             StrokeThickness="2"/>
+                                    <StackPanel>
+                                        <TextBlock Text="10/10/2024" 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="⏳ Saneamiento" FontWeight="SemiBold"/>
+                                            <Border Style="{StaticResource BadgeStyle}" Background="#CA5010">
+                                                <TextBlock Text="En Proceso" 
+                                                           FontSize="10" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="White"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="Expediente ingresado a Registros Públicos." 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                   TextWrapping="Wrap" 
+                                                   Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Timeline Item 6 - Pendiente -->
+                                <Grid Margin="0,0,0,20">
+                                    <Ellipse Width="12" 
+                                             Height="12" 
+                                             Fill="Transparent" 
+                                             Stroke="#007ACC" 
+                                             StrokeThickness="2"
+                                             HorizontalAlignment="Left" 
+                                             Margin="-24,5,0,0"/>
+                                    <StackPanel>
+                                        <TextBlock Text="Pendiente" 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="○ Culminado" FontWeight="SemiBold"/>
+                                            <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
+                                                <TextBlock Text="Pendiente" 
+                                                           FontSize="10" 
+                                                           FontWeight="SemiBold" 
+                                                           Foreground="White"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="Proceso finalizado con inscripción registral." 
+                                                   FontSize="11" 
+                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                   TextWrapping="Wrap" 
+                                                   Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Style="{StaticResource InfoBoxStyle}">
+                            <TextBlock FontSize="12" 
+                                       TextWrapping="Wrap" 
+                                       Foreground="{DynamicResource Esri_TextControlBrush}">
+                                <Run Text="📊 Progreso general: 65% completado. Tiempo estimado restante: 45 días."/>
+                            </TextBlock>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
 
         </TabControl>
+
+        <!-- FOOTER CON BOTONES -->
+        <Border Grid.Row="2" 
+                Background="#242424"
+                BorderBrush="#3F3F46"
+                BorderThickness="0,1,0,0"
+                Padding="15,12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancelar" 
+                        Command="{Binding CmdCancelar}"
+                        Style="{StaticResource ButtonStyle}"/>
+                <Button Content="Guardar" 
+                        Command="{Binding CmdGuardar}"
+                        Style="{StaticResource ButtonStyle}"
+                        Background="#0E639C"
+                        Foreground="White"
+                        Padding="15,5"
+                        MinWidth="90"
+                        Height="32"
+                        Margin="5"/>
+            </StackPanel>
+        </Border>
+
     </Grid>
 </UserControl>
