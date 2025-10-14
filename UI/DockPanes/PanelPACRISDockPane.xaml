@@ -4,17 +4,28 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
-             mc:Ignorable="d" 
+             mc:Ignorable="d"
              d:DesignHeight="700" d:DesignWidth="450"
-             d:DataContext="{Binding Path=ui.DockPanes.PanelPACRISDockPaneViewModel}"
-             >
+             d:DataContext="{Binding Path=ui.DockPanes.PanelPACRISDockPaneViewModel}">
 
     <UserControl.Resources>
         
         <ResourceDictionary>
             <!--<ResourceDictionary.MergedDictionaries>
-                <extensions:DesignOnlyResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
+            <extensions:DesignOnlyResourceDictionary
+                Source="pack://application:,,,/ArcGIS.Desktop.Framework;component/Themes/Default.xaml"/>
+            <ResourceDictionary Source="/PACRIGIS;component/Themes/Controls/ComboBoxDark.xaml"/>
             </ResourceDictionary.MergedDictionaries>-->
+
+            <!-- Brochas (usa tu paleta) -->
+            <SolidColorBrush x:Key="CbBg" Color="#1E1E1E"/>
+            <!-- Fondo caja -->
+            <SolidColorBrush x:Key="CbFg" Color="#E0E0E0"/>
+            <!-- Texto -->
+            <SolidColorBrush x:Key="CbBr" Color="#3F3F46"/>
+            <!-- Borde -->
+            <SolidColorBrush x:Key="CbHover" Color="#3F3F46"/>
+            <SolidColorBrush x:Key="CbSelected" Color="#007ACC"/>
 
             <!-- Convertidor de visibilidad -->
             <BooleanToVisibilityConverter x:Key="BoolToVis"/>
@@ -26,17 +37,6 @@
                 <Setter Property="Foreground" Value="#E0E0E0"/>
                 <Setter Property="BorderBrush" Value="#3F3F46"/>
                 <Setter Property="BorderThickness" Value="0,0,1,0"/>
-
-                <!--<Style.Triggers>
-                    <Trigger Property="IsSelected" Value="True">
-                        <Setter Property="Background" Value="#2D2D30"/>
-                        <Setter Property="Foreground" Value="#FFFFFF"/>
-                    </Trigger>
-
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter Property="Background" Value="#3E3E42"/>
-                    </Trigger>
-                </Style.Triggers>-->
             </Style>
 
             <!-- Estilos de Encabezado -->
@@ -70,13 +70,127 @@
                 <Setter Property="BorderThickness" Value="1"/>
             </Style>
 
+            <!-- Estilo de ítems dentro del desplegable -->
+            <Style x:Key="ComboBoxItemDark" TargetType="ComboBoxItem">
+                <Setter Property="Foreground" Value="{StaticResource CbFg}"/>
+                <Setter Property="Background" Value="{StaticResource CbBg}"/>
+                <Setter Property="Padding" Value="6,3"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBoxItem">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsHighlighted" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource CbHover}"/>
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource CbSelected}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Foreground" Value="#999999"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Estilo del ComboBox (no editable) -->
             <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
-                <Setter Property="Margin" Value="0,0,0,12"/>
-                <Setter Property="Height" Value="26"/>
-                <Setter Property="Background" Value="#1E1E1E"/>
-                <Setter Property="Foreground" Value="White"/>
-                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="Background" Value="{StaticResource CbBg}"/>
+                <Setter Property="Foreground" Value="{StaticResource CbFg}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource CbBr}"/>
                 <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="Padding" Value="6,2"/>
+                <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemDark}"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBox">
+                            <Grid>
+                                <!-- Caja visible -->
+                                <Border x:Name="Bd"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="2"
+                                        SnapsToDevicePixels="True"
+                                        Padding="{TemplateBinding Padding}">
+                                    <!-- Contenido (texto seleccionado) -->
+                                    <ContentPresenter x:Name="ContentSite"
+                                                      Margin="6,0,28,0"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalAlignment="Left"
+                                                      Content="{TemplateBinding SelectionBoxItem}"
+                                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                      ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                      RecognizesAccessKey="True"/>
+                                </Border>
+
+                                <!-- Botón de despliegue -->
+                                <ToggleButton x:Name="DropDownToggle"
+                                              Focusable="False"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              ClickMode="Press"
+                                              Width="24"
+                                              HorizontalAlignment="Right"
+                                              Background="Transparent"
+                                              BorderThickness="0">
+                                    <Path Data="M 0 0 L 4 4 L 8 0 Z"
+                                          Fill="{StaticResource CbFg}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                                </ToggleButton>
+
+                                <!-- Popup desplegable -->
+                                <Popup x:Name="Popup"
+                                         Placement="Bottom"
+                                         IsOpen="{TemplateBinding IsDropDownOpen}"
+                                         AllowsTransparency="True"
+                                         Focusable="False"
+                                         PopupAnimation="Slide">
+                                    <Border Background="{StaticResource CbBg}"
+                                            BorderBrush="{StaticResource CbBr}"
+                                            BorderThickness="1"
+                                            CornerRadius="2">
+                                        <ScrollViewer CanContentScroll="True">
+                                            <ItemsPresenter/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+
+                            <!-- Triggers visuales -->
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource CbHover}"/>
+                                </Trigger>
+                                <Trigger Property="IsDropDownOpen" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource CbSelected}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Bd" Property="Background" Value="#252526"/>
+                                    <Setter Property="Foreground" Value="#999999"/>
+                                </Trigger>
+                                <!-- Permitir clic en cualquier parte -->
+                                <EventTrigger RoutedEvent="MouseLeftButtonDown" SourceName="Bd">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <BooleanAnimationUsingKeyFrames Storyboard.TargetProperty="(ComboBox.IsDropDownOpen)">
+                                                <DiscreteBooleanKeyFrame Value="True"/>
+                                            </BooleanAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
             </Style>
 
             <Style x:Key="DatePickerStyle" TargetType="DatePicker">
@@ -86,18 +200,6 @@
                 <Setter Property="Foreground" Value="White"/>
                 <Setter Property="BorderBrush" Value="#3F3F46"/>
                 <Setter Property="BorderThickness" Value="1"/>
-            </Style>
-
-            <Style x:Key="ButtonStyle" TargetType="Button">
-                <Setter Property="Margin" Value="5"/>
-                <Setter Property="Padding" Value="15,5"/>
-                <Setter Property="MinWidth" Value="90"/>
-                <Setter Property="Height" Value="32"/>
-                <Setter Property="Background" Value="#3F3F46"/>
-                <Setter Property="Foreground" Value="White"/>
-                <Setter Property="BorderBrush" Value="#3F3F46"/>
-                <Setter Property="BorderThickness" Value="1"/>
-                <Setter Property="Cursor" Value="Hand"/>
             </Style>
 
             <!-- Estilos para Badges -->
@@ -110,7 +212,7 @@
 
             <!-- Estilos para Cards -->
             <Style x:Key="CardStyle" TargetType="Border">
-                <Setter Property="Background" Value="#252526"/>
+                <Setter Property="Background" Value="#1E1E1E"/>
                 <Setter Property="BorderBrush" Value="#3F3F46"/>
                 <Setter Property="BorderThickness" Value="1"/>
                 <Setter Property="CornerRadius" Value="3"/>
@@ -137,6 +239,57 @@
                 <Setter Property="Margin" Value="0,10,0,0"/>
             </Style>
 
+            <!-- 🔘 Estilo base de botones -->
+            <Style x:Key="ButtonStyle" TargetType="Button">
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="Padding" Value="15,5"/>
+                <Setter Property="MinWidth" Value="90"/>
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="Background" Value="#3F3F46"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="3">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      RecognizesAccessKey="True"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+
+                                <!-- Estado: MouseOver -->
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#4A4A4A"/>
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#5A5A5A"/>
+                                </Trigger>
+
+                                <!-- Estado: Presionado -->
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#2D2D30"/>
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#1E1E1E"/>
+                                </Trigger>
+
+                                <!-- Estado: Deshabilitado -->
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="border" Property="Background" Value="#2D2D30"/>
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#1E1E1E"/>
+                                    <Setter Property="Foreground" Value="#808080"/>
+                                </Trigger>
+
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -154,7 +307,7 @@
                 Padding="15,12"
                 BorderThickness="0,0,0,1">
             <StackPanel>
-                <TextBlock Text="PANEL PACRIGIS" 
+                <TextBlock Text="Código de Predio: CHA-150-001" 
                            FontSize="16" 
                            FontWeight="SemiBold"
                            Foreground="White"/>
@@ -163,10 +316,10 @@
                            Foreground="White"
                            Opacity="0.9"
                            Margin="0,3,0,0">
-                    <Run Text="Predio: "/>
-                    <Run Text="{Binding PredioActual.CodigoPredio, FallbackValue='15-01-001-001'}"/>
-                    <Run Text=" - Distrito "/>
-                    <Run Text="{Binding PredioActual.Distrito, FallbackValue='San Juan, Lima'}"/>
+                    <Run Text="PROYECTO: "/>
+                    <Run Text="{Binding PredioActual.CodigoPredio, FallbackValue='Camino Vecinal Puerto Pizana'}"/>
+                    <Run Text="-"/>
+                    <Run Text="{Binding PredioActual.Distrito, FallbackValue='Tocache - San Martín'}"/>
                 </TextBlock>
             </StackPanel>
         </Border>
@@ -176,24 +329,52 @@
                     SelectedIndex="{Binding TabSeleccionado, Mode=TwoWay}">
 
             <TabControl.Resources>
-                <!-- Estilo para TabItem basado en Esri -->
+                <!-- Estilo personalizado para TabItem -->
                 <Style TargetType="TabItem">
                     <Setter Property="Background" Value="#2D2D30"/>
                     <Setter Property="Foreground" Value="#E0E0E0"/>
                     <Setter Property="BorderBrush" Value="#3F3F46"/>
                     <Setter Property="FontSize" Value="12"/>
                     <Setter Property="Padding" Value="15,8"/>
+                    <Setter Property="BorderThickness" Value="1,0,1,0"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border x:Name="Border"
+                                          Background="{TemplateBinding Background}"
+                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter x:Name="ContentSite"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalAlignment="Center"
+                                                      ContentSource="Header"
+                                                      RecognizesAccessKey="True"/>
+                                </Border>
 
-                    <!--<Style.Triggers>
-                        <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="#3E3E42"/>
-                            <Setter Property="Foreground" Value="#FFFFFF"/>
-                        </Trigger>
+                                <!-- Estados visuales -->
+                                <ControlTemplate.Triggers>
+                                    <!-- Estado: seleccionado -->
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="#3F3F46"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </Trigger>
 
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="#3E3E42"/>
-                        </Trigger>
-                    </Style.Triggers>-->
+                                    <!-- Estado: mouse over -->
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="#4A4A4A"/>
+                                    </Trigger>
+
+                                    <!-- Estado: deshabilitado -->
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter Property="Foreground" Value="#808080"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                       
+                    </Setter>
                 </Style>
             </TabControl.Resources>
 
@@ -260,7 +441,8 @@
                         <TextBlock Text="Departamento *" Style="{StaticResource LabelStyle}"/>
                         <ComboBox ItemsSource="{Binding ListaDepartamentos}"
                                   SelectedItem="{Binding PredioActual.Departamento, Mode=TwoWay}"
-                                  Style="{StaticResource ComboBoxStyle}"/>
+                                  Style="{StaticResource ComboBoxStyle}"
+                                 />
 
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
@@ -464,7 +646,7 @@
                         <Border Style="{StaticResource InfoBoxStyle}">
                             <TextBlock FontSize="12" 
                                        TextWrapping="Wrap" 
-                                       Foreground="#005e95">
+                                       Foreground="White">
                                 <Run Text="💡 Los campos marcados con "/>
                                 <Run Text="*" Foreground="#FF6B6B" FontWeight="Bold"/>
                                 <Run Text=" son obligatorios. Las áreas remanente y porcentaje se calculan automáticamente."/>
@@ -478,7 +660,8 @@
             <!-- TAB 1: PROPIETARIOS -->
             <TabItem Header="Propietarios">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" 
-                              Padding="15,10">
+                              Padding="15,10"
+                              Background="#2D2D30">
                     <StackPanel>
 
                         <TextBlock Text="PROPIETARIOS REGISTRADOS" Style="{StaticResource HeaderTextBlockStyle}"/>
@@ -488,10 +671,10 @@
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Juan Carlos Pérez García" 
+                                    <TextBlock Style="{StaticResource LabelStyle}"
+                                               Text="Juan Carlos Pérez García" 
                                                FontWeight="SemiBold" 
-                                               FontSize="13"
-                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                               FontSize="13"/>
                                     <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
                                         <TextBlock Text="Propietario Principal" 
                                                    FontSize="10" 
@@ -499,13 +682,14 @@
                                                    Foreground="White"/>
                                     </Border>
                                 </StackPanel>
-                                <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                <TextBlock FontSize="11"
+                                           Style="{StaticResource LabelStyle}"
+                                           
                                            Margin="0,5,0,0">
                                     <Run Text="DNI: 12345678 | Participación: 60%"/>
                                 </TextBlock>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}">
+                                           Foreground="#9E9E9E">
                                     <Run Text="📞 987654321 | 📧 juan.perez@email.com"/>
                                 </TextBlock>
                             </StackPanel>
@@ -515,10 +699,10 @@
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="María Elena Rojas Vega" 
+                                    <TextBlock Style="{StaticResource LabelStyle}"
+                                               Text="María Elena Rojas Vega" 
                                                FontWeight="SemiBold" 
-                                               FontSize="13"
-                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                               FontSize="13"/>
                                     <Border Style="{StaticResource BadgeStyle}" Background="#CA5010">
                                         <TextBlock Text="Copropietario" 
                                                    FontSize="10" 
@@ -527,12 +711,12 @@
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Foreground="#9E9E9E" 
                                            Margin="0,5,0,0">
                                     <Run Text="DNI: 87654321 | Participación: 40%"/>
                                 </TextBlock>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}">
+                                           Foreground="#9E9E9E">
                                     <Run Text="📞 912345678 | 📧 maria.rojas@email.com"/>
                                 </TextBlock>
                             </StackPanel>
@@ -547,8 +731,8 @@
                                 Margin="0,10,0,0"/>
 
                         <Border Style="{StaticResource WarningBoxStyle}">
-                            <TextBlock FontSize="12" 
-                                       Foreground="{DynamicResource Esri_TextControlBrush}"
+                            <TextBlock Style="{StaticResource LabelStyle}"
+                                       FontSize="12"
                                        TextWrapping="Wrap">
                                 <Run Text="⚠️ El total de participación debe sumar 100%. Actualmente: 100%"/>
                             </TextBlock>
@@ -561,7 +745,8 @@
             <!-- TAB 2: TASACIÓN -->
             <TabItem Header="Tasación">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" 
-                              Padding="15,10">
+                              Padding="15,10"
+                              Background="#2D2D30">
                     <StackPanel>
 
                         <TextBlock Text="HISTORIAL DE TASACIONES" Style="{StaticResource HeaderTextBlockStyle}"/>
@@ -574,7 +759,7 @@
                                     <TextBlock Text="Tasación #001" 
                                                FontWeight="SemiBold" 
                                                FontSize="13"
-                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                               />
                                     <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
                                         <TextBlock Text="Aprobada" 
                                                    FontSize="10" 
@@ -583,16 +768,16 @@
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Foreground="#9E9E9E" 
                                            Margin="0,5,0,0">
                                     <Run Text="Perito: Ing. Roberto Sánchez | Fecha: 15/08/2024"/>
                                 </TextBlock>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}">
+                                           Foreground="#9E9E9E">
                                     <Run Text="Valor Comercial: S/ 125,450.00"/>
                                 </TextBlock>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}">
+                                           Foreground="#9E9E9E">
                                     <Run Text="Informe: TASA-2024-085"/>
                                 </TextBlock>
                             </StackPanel>
@@ -613,16 +798,17 @@
                         <TextBox Text="S/ 125,450.00" 
                                  IsReadOnly="True"
                                  Style="{StaticResource TextBoxStyle}"
-                                 Background="{DynamicResource Esri_BackgroundDisabledBrush}"/>
+                                 Foreground="#9E9E9E"/>
 
                         <TextBlock Text="Valor por m²" Style="{StaticResource LabelStyle}"/>
                         <TextBox Text="S/ 997.61" 
                                  IsReadOnly="True"
                                  Style="{StaticResource TextBoxStyle}"
-                                 Background="{DynamicResource Esri_BackgroundDisabledBrush}"/>
+                                 Foreground="#9E9E9E"/>
 
                         <TextBlock Text="Estado Transacción" Style="{StaticResource LabelStyle}"/>
-                        <ComboBox Style="{StaticResource ComboBoxStyle}">
+                        <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                  Foreground="{StaticResource CbFg}">
                             <ComboBoxItem Content="Aprobada" IsSelected="True"/>
                             <ComboBoxItem Content="En Revisión"/>
                             <ComboBoxItem Content="Observada"/>
@@ -635,7 +821,8 @@
             <!-- TAB 3: PAGOS -->
             <TabItem Header="Pagos">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" 
-                              Padding="15,10">
+                              Padding="15,10"
+                              Background="#2D2D30">
                     <StackPanel>
 
                         <TextBlock Text="RESUMEN DE PAGOS" Style="{StaticResource HeaderTextBlockStyle}"/>
@@ -685,8 +872,7 @@
 
                         <Border Style="{StaticResource InfoBoxStyle}">
                             <TextBlock FontSize="12" 
-                                       TextWrapping="Wrap" 
-                                       Foreground="{DynamicResource Esri_TextControlBrush}">
+                                       TextWrapping="Wrap">
                                 <Run Text="ℹ️ El pago se realizará en 2 cuotas: adelanto (30%) y saldo (70%) tras saneamiento."/>
                             </TextBlock>
                         </Border>
@@ -698,14 +884,16 @@
             <!-- TAB 4: SANEAMIENTO -->
             <TabItem Header="Saneamiento">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" 
-                              Padding="15,10">
+                              Padding="15,10"
+                              Background="#2D2D30">
                     <StackPanel>
 
                         <TextBlock Text="DATOS DE SANEAMIENTO REGISTRAL" Style="{StaticResource HeaderTextBlockStyle}"/>
                         <Separator Style="{StaticResource SeparatorStyle}"/>
 
                         <TextBlock Text="Estado Saneamiento" Style="{StaticResource LabelStyle}"/>
-                        <ComboBox SelectedItem="{Binding EstadoSaneamiento, Mode=TwoWay}" 
+                        <ComboBox SelectedItem="{Binding EstadoSaneamiento, Mode=TwoWay}"
+                                  Foreground="{StaticResource CbFg}"
                                   Style="{StaticResource ComboBoxStyle}">
                             <ComboBoxItem Content="Seleccionar..."/>
                             <ComboBoxItem Content="En Proceso" IsSelected="True"/>
@@ -715,7 +903,8 @@
 
                         <TextBlock Text="Oficina Registral" Style="{StaticResource LabelStyle}"/>
                         <ComboBox SelectedItem="{Binding OficinaRegistral, Mode=TwoWay}" 
-                                  Style="{StaticResource ComboBoxStyle}">
+                                  Style="{StaticResource ComboBoxStyle}"
+                                  Foreground="{StaticResource CbFg}">
                             <ComboBoxItem Content="Seleccionar..."/>
                             <ComboBoxItem Content="Lima" IsSelected="True"/>
                             <ComboBoxItem Content="Callao"/>
@@ -753,7 +942,7 @@
                         <Border Style="{StaticResource InfoBoxStyle}">
                             <TextBlock FontSize="12" 
                                        TextWrapping="Wrap" 
-                                       Foreground="{DynamicResource Esri_TextControlBrush}">
+                                       >
                                 <Run Text="📋 El saneamiento registral permite inscribir el área expropiada a nombre de Provías Descentralizado."/>
                             </TextBlock>
                         </Border>
@@ -765,7 +954,8 @@
             <!-- TAB 5: DOCUMENTOS -->
             <TabItem Header="Documentos">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" 
-                              Padding="15,10">
+                              Padding="15,10"
+                              Background="#2D2D30">
                     <StackPanel>
 
                         <TextBlock Text="DOCUMENTOS ADJUNTOS (5)" Style="{StaticResource HeaderTextBlockStyle}"/>
@@ -778,7 +968,7 @@
                                     <TextBlock Text="📄 Ficha Técnica.pdf" 
                                                FontWeight="SemiBold" 
                                                FontSize="13"
-                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                               />
                                     <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
                                         <TextBlock Text="1.2 MB" 
                                                    FontSize="10" 
@@ -787,7 +977,7 @@
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Foreground="#9E9E9E" 
                                            Margin="0,5,0,0">
                                     <Run Text="Subido: 12/08/2024 | Usuario: jgarcia"/>
                                 </TextBlock>
@@ -800,8 +990,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="📄 Plano Catastral.dwg" 
                                                FontWeight="SemiBold" 
-                                               FontSize="13"
-                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                               FontSize="13"/>
                                     <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
                                         <TextBlock Text="3.5 MB" 
                                                    FontSize="10" 
@@ -810,7 +999,7 @@
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Foreground="#9E9E9E"
                                            Margin="0,5,0,0">
                                     <Run Text="Subido: 15/08/2024 | Usuario: mrodriguez"/>
                                 </TextBlock>
@@ -824,7 +1013,7 @@
                                     <TextBlock Text="📄 Informe Tasación.pdf" 
                                                FontWeight="SemiBold" 
                                                FontSize="13"
-                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                               />
                                     <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
                                         <TextBlock Text="2.8 MB" 
                                                    FontSize="10" 
@@ -833,7 +1022,7 @@
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Foreground="#9E9E9E" 
                                            Margin="0,5,0,0">
                                     <Run Text="Subido: 20/08/2024 | Usuario: rsanchez"/>
                                 </TextBlock>
@@ -847,7 +1036,7 @@
                                     <TextBlock Text="📷 Foto Campo 001.jpg" 
                                                FontWeight="SemiBold" 
                                                FontSize="13"
-                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                               />
                                     <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
                                         <TextBlock Text="4.2 MB" 
                                                    FontSize="10" 
@@ -856,7 +1045,7 @@
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Foreground="#9E9E9E"
                                            Margin="0,5,0,0">
                                     <Run Text="Subido: 10/08/2024 | Usuario: jgarcia"/>
                                 </TextBlock>
@@ -870,7 +1059,7 @@
                                     <TextBlock Text="📄 Certificado Posesión.pdf" 
                                                FontWeight="SemiBold" 
                                                FontSize="13"
-                                               Foreground="{DynamicResource Esri_TextControlBrush}"/>
+                                               />
                                     <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
                                         <TextBlock Text="850 KB" 
                                                    FontSize="10" 
@@ -879,7 +1068,7 @@
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11" 
-                                           Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                           Foreground="#9E9E9E" 
                                            Margin="0,5,0,0">
                                     <Run Text="Subido: 25/09/2024 | Usuario: alopez"/>
                                 </TextBlock>
@@ -896,8 +1085,7 @@
 
                         <Border Style="{StaticResource WarningBoxStyle}">
                             <TextBlock FontSize="12" 
-                                       TextWrapping="Wrap" 
-                                       Foreground="{DynamicResource Esri_TextControlBrush}">
+                                       TextWrapping="Wrap">
                                 <Run Text="📎 Formatos permitidos: PDF, DWG, JPG, PNG, XLSX. Máximo 10 MB por archivo."/>
                             </TextBlock>
                         </Border>
@@ -936,7 +1124,7 @@
                                     <StackPanel>
                                         <TextBlock Text="10/08/2024" 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                                   Foreground="#9E9E9E"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                             <TextBlock Text="✓ Identificación" FontWeight="SemiBold"/>
                                             <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
@@ -948,7 +1136,7 @@
                                         </StackPanel>
                                         <TextBlock Text="Inspección de campo realizada. Ficha técnica aprobada." 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                    
                                                    TextWrapping="Wrap" 
                                                    Margin="0,3,0,0"/>
                                     </StackPanel>
@@ -966,7 +1154,7 @@
                                     <StackPanel>
                                         <TextBlock Text="15/08/2024" 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                                   Foreground="#9E9E9E"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                             <TextBlock Text="✓ Tasación" FontWeight="SemiBold"/>
                                             <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
@@ -978,7 +1166,7 @@
                                         </StackPanel>
                                         <TextBlock Text="Informe de tasación N° TASA-2024-085. Valor: S/ 125,450.00" 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                    
                                                    TextWrapping="Wrap" 
                                                    Margin="0,3,0,0"/>
                                     </StackPanel>
@@ -996,7 +1184,7 @@
                                     <StackPanel>
                                         <TextBlock Text="05/09/2024" 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                                   Foreground="#9E9E9E"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                             <TextBlock Text="✓ Negociación" FontWeight="SemiBold"/>
                                             <Border Style="{StaticResource BadgeStyle}" Background="#0E7D0E">
@@ -1008,7 +1196,7 @@
                                         </StackPanel>
                                         <TextBlock Text="Acuerdo firmado. Propietario acepta monto de tasación." 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                    
                                                    TextWrapping="Wrap" 
                                                    Margin="0,3,0,0"/>
                                     </StackPanel>
@@ -1026,7 +1214,7 @@
                                     <StackPanel>
                                         <TextBlock Text="20/09/2024" 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                                   Foreground="#9E9E9E"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                             <TextBlock Text="⏳ Pago" FontWeight="SemiBold"/>
                                             <Border Style="{StaticResource BadgeStyle}" Background="#CA5010">
@@ -1038,7 +1226,7 @@
                                         </StackPanel>
                                         <TextBlock Text="Adelanto pagado. Pendiente saldo tras saneamiento." 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                    
                                                    TextWrapping="Wrap" 
                                                    Margin="0,3,0,0"/>
                                     </StackPanel>
@@ -1056,7 +1244,7 @@
                                     <StackPanel>
                                         <TextBlock Text="10/10/2024" 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                                   Foreground="#9E9E9E"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                             <TextBlock Text="⏳ Saneamiento" FontWeight="SemiBold"/>
                                             <Border Style="{StaticResource BadgeStyle}" Background="#CA5010">
@@ -1068,7 +1256,7 @@
                                         </StackPanel>
                                         <TextBlock Text="Expediente ingresado a Registros Públicos." 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                   
                                                    TextWrapping="Wrap" 
                                                    Margin="0,3,0,0"/>
                                     </StackPanel>
@@ -1086,7 +1274,7 @@
                                     <StackPanel>
                                         <TextBlock Text="Pendiente" 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}"/>
+                                                   Foreground="#9E9E9E"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                                             <TextBlock Text="○ Culminado" FontWeight="SemiBold"/>
                                             <Border Style="{StaticResource BadgeStyle}" Background="#005A9E">
@@ -1098,7 +1286,7 @@
                                         </StackPanel>
                                         <TextBlock Text="Proceso finalizado con inscripción registral." 
                                                    FontSize="11" 
-                                                   Foreground="{DynamicResource Esri_TextDisabledBrush}" 
+                                                   
                                                    TextWrapping="Wrap" 
                                                    Margin="0,3,0,0"/>
                                     </StackPanel>
@@ -1110,7 +1298,7 @@
                         <Border Style="{StaticResource InfoBoxStyle}">
                             <TextBlock FontSize="12" 
                                        TextWrapping="Wrap" 
-                                       Foreground="{DynamicResource Esri_TextControlBrush}">
+                                       >
                                 <Run Text="📊 Progreso general: 65% completado. Tiempo estimado restante: 45 días."/>
                             </TextBlock>
                         </Border>
