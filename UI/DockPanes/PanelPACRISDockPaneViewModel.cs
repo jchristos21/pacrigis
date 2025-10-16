@@ -18,16 +18,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace PACRIGIS.UI.DockPanes
 {
     internal class PanelPACRISDockPaneViewModel : DockPane
     {
         private const string _dockPaneID = "PACRIGIS_UI_DockPanes_PanelPACRISDockPane";
 
-        protected PanelPACRISDockPaneViewModel() { }
+        // Constructor protegido: el framework de ArcGIS Pro se encarga de crear esta instancia.
+        protected PanelPACRISDockPaneViewModel()
+        {
+            
+        }
 
         /// <summary>
-        /// Show the DockPane.
+        /// Método estático que muestra el panel si está cerrado.
         /// </summary>
         internal static void Show()
         {
@@ -36,27 +41,6 @@ namespace PACRIGIS.UI.DockPanes
                 return;
 
             pane.Activate();
-        }
-
-        /// <summary>
-        /// Text shown near the top of the DockPane.
-        /// </summary>
-        private string _heading = "My DockPane";
-        public string Heading
-        {
-            get => _heading;
-            set => SetProperty(ref _heading, value);
-        }
-    }
-
-    /// <summary>
-    /// Button implementation to show the DockPane.
-    /// </summary>
-    internal class PanelPACRISDockPane_ShowButton : Button
-    {
-        protected override void OnClick()
-        {
-            PanelPACRISDockPaneViewModel.Show();
         }
     }
 }

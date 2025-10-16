@@ -4,17 +4,19 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
+             xmlns:svc="clr-namespace:PACRIGIS.Services"
+             xmlns:services="clr-namespace:PACRIGIS.Services"
              mc:Ignorable="d"
              d:DesignHeight="700" d:DesignWidth="450"
              d:DataContext="{Binding Path=ui.DockPanes.PanelPACRISDockPaneViewModel}">
 
     <UserControl.Resources>
-        
         <ResourceDictionary>
+
             <!--<ResourceDictionary.MergedDictionaries>
-            <extensions:DesignOnlyResourceDictionary
-                Source="pack://application:,,,/ArcGIS.Desktop.Framework;component/Themes/Default.xaml"/>
-            <ResourceDictionary Source="/PACRIGIS;component/Themes/Controls/ComboBoxDark.xaml"/>
+                <extensions:DesignOnlyResourceDictionary
+                    Source="pack://application:,,,/ArcGIS.Desktop.Framework;component/Themes/Default.xaml"/>
+                <ResourceDictionary Source="/PACRIGIS;component/Themes/Controls/ComboBoxDark.xaml"/>
             </ResourceDictionary.MergedDictionaries>-->
 
             <!-- Brochas (usa tu paleta) -->
@@ -193,13 +195,159 @@
                 </Setter>
             </Style>
 
-            <Style x:Key="DatePickerStyle" TargetType="DatePicker">
-                <Setter Property="Margin" Value="0,0,0,12"/>
-                <Setter Property="Height" Value="26"/>
+            <!-- 🎨 1️⃣ Estilo del calendario -->
+            <Style x:Key="DarkCalendarStyle" TargetType="Calendar">
                 <Setter Property="Background" Value="#1E1E1E"/>
                 <Setter Property="Foreground" Value="White"/>
                 <Setter Property="BorderBrush" Value="#3F3F46"/>
+                <Setter Property="BorderThickness" Value="0"/>
+            </Style>
+
+            <!-- 🧱 2️⃣ Cuadro de texto del DatePicker -->
+            <Style TargetType="{x:Type DatePickerTextBox}">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="6,4"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="IsReadOnly" Value="True"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
+                            <Grid Background="Transparent">
+                                <!-- ScrollViewer para el texto -->
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                  Background="Transparent"
+                                  Foreground="White"
+                                  VerticalAlignment="Center"
+                                  HorizontalAlignment="Left"
+                                  Focusable="False"
+                                  IsTabStop="False"/>
+
+                                <!-- Placeholder cuando no hay fecha -->
+                                <TextBlock x:Name="Watermark"
+                               Text="Seleccione una fecha"
+                               Foreground="#999999"
+                               FontSize="12"
+                               Padding="6,4"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               FontStyle="Italic"
+                               IsHitTestVisible="False"
+                               Visibility="Collapsed"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Text" Value="">
+                                    <Setter TargetName="Watermark" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                                <Trigger Property="Text" Value="{x:Null}">
+                                    <Setter TargetName="Watermark" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- 📅 3️⃣ Estilo general del DatePicker -->
+            <Style x:Key="DatePickerStyle" TargetType="DatePicker">
+                <Setter Property="Margin" Value="0,0,0,12"/>
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Background" Value="#1E1E1E"/>
+                <Setter Property="BorderBrush" Value="#3F3F46"/>
                 <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DatePicker">
+                            <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="2"
+                        SnapsToDevicePixels="True">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="26"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- TextBox del DatePicker (solo lectura) -->
+                                    <DatePickerTextBox x:Name="PART_TextBox"
+                                           Grid.Column="0"
+                                           Background="Transparent"
+                                           Foreground="White"
+                                           BorderThickness="0"
+                                           Padding="6,0,0,0"
+                                           VerticalContentAlignment="Center"
+                                           HorizontalContentAlignment="Left"
+                                           IsReadOnly="True"
+                                           Focusable="False"
+                                           IsHitTestVisible="False"
+                                           FontSize="12"/>
+
+                                    <!-- Botón del calendario -->
+                                    <Button x:Name="PART_Button"
+                                Grid.Column="1"
+                                Width="26"
+                                Height="24"
+                                Margin="0"
+                                Focusable="False"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                ToolTip="Seleccionar fecha">
+                                        <Path Data="M 0,2 L 0,6 L 10,6 L 10,2 Z M 1,0 L 1,8 M 4,0 L 4,8 M 7,0 L 7,8"
+                                  Stroke="White"
+                                  StrokeThickness="1"
+                                  Stretch="Uniform"
+                                  Width="12"
+                                  Height="12"/>
+                                    </Button>
+
+                                    <!-- Popup del calendario -->
+                                    <Popup x:Name="PART_Popup"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"
+                               Placement="Bottom"
+                               AllowsTransparency="True"
+                               StaysOpen="False"
+                               PlacementTarget="{Binding ElementName=PART_TextBox}">
+                                        <Border Background="#1E1E1E"
+                                    BorderBrush="#3F3F46"
+                                    BorderThickness="1"
+                                    CornerRadius="3"
+                                    Padding="8"
+                                    Margin="0,2,0,0">
+                                            <Border.Effect>
+                                                <DropShadowEffect Color="Black" 
+                                                      BlurRadius="10" 
+                                                      ShadowDepth="2" 
+                                                      Opacity="0.5"/>
+                                            </Border.Effect>
+                                            <Calendar x:Name="PART_Calendar"
+                                          Background="#1E1E1E"
+                                          Foreground="White"
+                                          BorderThickness="0"
+                                          Style="{StaticResource DarkCalendarStyle}"/>
+                                        </Border>
+                                    </Popup>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="BorderBrush" Value="#007ACC"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                    <Setter Property="BorderBrush" Value="#007ACC"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
             </Style>
 
             <!-- Estilos para Badges -->
@@ -420,87 +568,47 @@
                               Background="#2D2D30">
                     <StackPanel>
 
-                        <!-- INFORMACIÓN BÁSICA -->
-                        <TextBlock Text="INFORMACIÓN BÁSICA" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <!-- INFORMACIÓN BÁSICA Y FASE DE IDENTIFICACION - PACRI GIS-->
+                        <!-- ====================== DATOS DEL PREDIO AFECTADO====================== -->
+                        <TextBlock Text="DATOS DEL PREDIO" Style="{StaticResource HeaderTextBlockStyle}"/>
                         <Separator Style="{StaticResource SeparatorStyle}"/>
 
-                        <TextBlock Text="Código Predio *" Style="{StaticResource LabelStyle}"/>
-                        <TextBox Text="{Binding PredioActual.CodigoPredio, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                 Style="{StaticResource TextBoxStyle}"
-                                 ToolTip="Ejemplo: 15-01-001-001"/>
-
-                        <TextBlock Text="Código Afectado" Style="{StaticResource LabelStyle}"/>
-                        <TextBox Text="{Binding PredioActual.CodAfectado, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                        <!-- Código Afectado (movido aquí) -->
+                        <TextBlock Text="Código Afectado *" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.CodAfectado, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  Style="{StaticResource TextBoxStyle}"
                                  ToolTip="Código de área afectada"/>
 
-                        <!-- UBICACIÓN GEOGRÁFICA -->
-                        <TextBlock Text="UBICACIÓN GEOGRÁFICA" Style="{StaticResource HeaderTextBlockStyle}"/>
-                        <Separator Style="{StaticResource SeparatorStyle}"/>
-
-                        <TextBlock Text="Departamento *" Style="{StaticResource LabelStyle}"/>
-                        <ComboBox ItemsSource="{Binding ListaDepartamentos}"
-                                  SelectedItem="{Binding PredioActual.Departamento, Mode=TwoWay}"
-                                  Style="{StaticResource ComboBoxStyle}"
-                                 />
-
-                        <Grid Margin="0,0,0,12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="10"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Text="Provincia *" Style="{StaticResource LabelStyle}"/>
-                                <ComboBox ItemsSource="{Binding ListaProvincias}"
-                                          SelectedItem="{Binding PredioActual.Provincia, Mode=TwoWay}"
-                                          Style="{StaticResource ComboBoxStyle}"
-                                          IsEnabled="{Binding TieneProvincias}"/>
-                            </StackPanel>
-
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Text="Distrito *" Style="{StaticResource LabelStyle}"/>
-                                <ComboBox ItemsSource="{Binding ListaDistritos}"
-                                          SelectedItem="{Binding PredioActual.Distrito, Mode=TwoWay}"
-                                          Style="{StaticResource ComboBoxStyle}"
-                                          IsEnabled="{Binding TieneDistritos}"/>
-                            </StackPanel>
-                        </Grid>
-
-                        <Grid Margin="0,0,0,12">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="10"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Text="Sector" Style="{StaticResource LabelStyle}"/>
-                                <TextBox Text="{Binding PredioActual.Sector, Mode=TwoWay}" 
-                                         Style="{StaticResource TextBoxStyle}"/>
-                            </StackPanel>
-
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Text="Manzana" Style="{StaticResource LabelStyle}"/>
-                                <TextBox Text="{Binding PredioActual.Manzana, Mode=TwoWay}" 
-                                         Style="{StaticResource TextBoxStyle}"/>
-                            </StackPanel>
-                        </Grid>
-
-                        <TextBlock Text="Lote" Style="{StaticResource LabelStyle}"/>
-                        <TextBox Text="{Binding PredioActual.Lote, Mode=TwoWay}" 
-                                 Style="{StaticResource TextBoxStyle}"/>
-
-                        <!-- DATOS DE IDENTIFICACIÓN -->
-                        <TextBlock Text="DATOS DE IDENTIFICACIÓN" Style="{StaticResource HeaderTextBlockStyle}"/>
-                        <Separator Style="{StaticResource SeparatorStyle}"/>
-
+                        <!-- Nombre/Razón Social -->
                         <TextBlock Text="Nombre/Razón Social" Style="{StaticResource LabelStyle}"/>
-                        <TextBox Text="{Binding PredioActual.NombreRazonSocial, Mode=TwoWay}" 
+                        <TextBox Text="{Binding PredioActual.NombreRazonSocial, Mode=TwoWay}"
                                  Style="{StaticResource TextBoxStyle}"
                                  ToolTip="Nombre completo o razón social"/>
 
+                        <!-- 2 columnas: Condición Jurídica / Naturaleza del Titular -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Condición Jurídica" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                          ItemsSource="{x:Static svc:ListasPACRIGIS.CondicionJuridica}"
+                                          SelectedItem="{Binding PredioActual.CondicionJuridica, Mode=TwoWay}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Naturaleza del Titular" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                          ItemsSource="{x:Static svc:ListasPACRIGIS.NaturalezaTitular}"
+                                          SelectedItem="{Binding PredioActual.NaturalezaTitular, Mode=TwoWay}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- 2 columnas: Tipo de Predio / (reservado para futuro campo) -->
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -510,24 +618,30 @@
 
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="Tipo de Predio" Style="{StaticResource LabelStyle}"/>
-                                <ComboBox ItemsSource="{Binding ListaTipoPredio}"
-                                          SelectedItem="{Binding PredioActual.TipoPredio, Mode=TwoWay}"
-                                          Style="{StaticResource ComboBoxStyle}"/>
+                                <ComboBox Style="{StaticResource ComboBoxStyle}"
+                                          ItemsSource="{x:Static svc:ListasPACRIGIS.TipoPredio}"
+                                          SelectedItem="{Binding PredioActual.TipoPredio, Mode=TwoWay}"/>
                             </StackPanel>
 
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Text="Condición Jurídica" Style="{StaticResource LabelStyle}"/>
-                                <ComboBox ItemsSource="{Binding ListaCondicionJuridica}"
-                                          SelectedItem="{Binding PredioActual.CondicionJuridica, Mode=TwoWay}"
-                                          Style="{StaticResource ComboBoxStyle}"/>
-                            </StackPanel>
+                            <!-- Queda esta columna libre si aún no se tiene el catastro cofopri (p.ej. Unidad Catastral / Sector Proyecto)
+                            Así no rompemos la lógica actual. La llenamos en la siguiente parte si corresponde. -->
+                            <StackPanel Grid.Column="2"/>
                         </Grid>
 
-                        <TextBlock Text="Naturaleza del Titular" Style="{StaticResource LabelStyle}"/>
-                        <ComboBox ItemsSource="{Binding ListaNaturalezaTitular}"
-                                  SelectedItem="{Binding PredioActual.NaturalezaTitular, Mode=TwoWay}"
+                        <!-- A partir de aquí, DEJA TAL CUAL tu bloque de “UBICACIÓN GEOGRÁFICA” existente -->
+                        <!-- .................. (el resto sigue igual en tu archivo) .................. -->
+
+                        <!-- UBICACIÓN DEL PREDIO -->
+                        <TextBlock Text="UBICACIÓN DEL PREDIO" Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <!-- Departamento -->
+                        <TextBlock Text="Departamento *" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox ItemsSource="{Binding ListaDepartamentos}"
+                                  SelectedItem="{Binding PredioActual.Departamento, Mode=TwoWay}"
                                   Style="{StaticResource ComboBoxStyle}"/>
 
+                        <!-- Provincia + Distrito -->
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -535,25 +649,26 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
+                            <!-- Provincia -->
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Inscrito en Registros" Style="{StaticResource LabelStyle}"/>
-                                <ComboBox ItemsSource="{Binding ListaInscritoRegistros}"
-                                          SelectedItem="{Binding PredioActual.InscritoRegistros, Mode=TwoWay}"
+                                <TextBlock Text="Provincia *" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{Binding ListaProvincias}"
+                                          SelectedItem="{Binding PredioActual.Provincia, Mode=TwoWay}"
+                                          IsEnabled="{Binding TieneProvincias}"
                                           Style="{StaticResource ComboBoxStyle}"/>
                             </StackPanel>
 
+                            <!-- Distrito -->
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Partida Registral" Style="{StaticResource LabelStyle}"/>
-                                <TextBox Text="{Binding PredioActual.PartidaRegistral, Mode=TwoWay}" 
-                                         Style="{StaticResource TextBoxStyle}"
-                                         ToolTip="Número de partida"/>
+                                <TextBlock Text="Distrito *" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{Binding ListaDistritos}"
+                                          SelectedItem="{Binding PredioActual.Distrito, Mode=TwoWay}"
+                                          IsEnabled="{Binding TieneDistritos}"
+                                          Style="{StaticResource ComboBoxStyle}"/>
                             </StackPanel>
                         </Grid>
 
-                        <!-- PROGRESIVAS -->
-                        <TextBlock Text="PROGRESIVAS" Style="{StaticResource HeaderTextBlockStyle}"/>
-                        <Separator Style="{StaticResource SeparatorStyle}"/>
-
+                        <!-- Progresiva Inicial + Progresiva Final -->
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -563,95 +678,145 @@
 
                             <StackPanel Grid.Column="0">
                                 <TextBlock Text="Progresiva Inicial" Style="{StaticResource LabelStyle}"/>
-                                <TextBox Text="{Binding PredioActual.ProgresivaInicial, Mode=TwoWay}" 
+                                <TextBox Text="{Binding PredioActual.ProgresivaInicial, Mode=TwoWay}"
                                          Style="{StaticResource TextBoxStyle}"
                                          ToolTip="Ejemplo: 3+250"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="2">
                                 <TextBlock Text="Progresiva Final" Style="{StaticResource LabelStyle}"/>
-                                <TextBox Text="{Binding PredioActual.ProgresivaFinal, Mode=TwoWay}" 
+                                <TextBox Text="{Binding PredioActual.ProgresivaFinal, Mode=TwoWay}"
                                          Style="{StaticResource TextBoxStyle}"
                                          ToolTip="Ejemplo: 3+380"/>
                             </StackPanel>
                         </Grid>
 
+                        <!-- Lado Carretera (desde ListasPACRIGIS) -->
                         <TextBlock Text="Lado Carretera" Style="{StaticResource LabelStyle}"/>
-                        <ComboBox ItemsSource="{Binding ListaLadoCarretera}"
+                        <ComboBox ItemsSource="{x:Static services:ListasPACRIGIS.LadoCarretera}"
                                   SelectedItem="{Binding PredioActual.LadoCarretera, Mode=TwoWay}"
                                   Style="{StaticResource ComboBoxStyle}"/>
 
-                        <!-- ÁREAS Y AFECTACIÓN -->
-                        <TextBlock Text="ÁREAS Y AFECTACIÓN" Style="{StaticResource HeaderTextBlockStyle}"/>
+
+                        <!-- DATOS DE IDENTIFICACIÓN / SITUACIÓN LEGAL -->
+                        <TextBlock Text="DATOS DE IDENTIFICACIÓN / SITUACIÓN LEGAL"
+                                   Style="{StaticResource HeaderTextBlockStyle}"/>
                         <Separator Style="{StaticResource SeparatorStyle}"/>
 
-                        <TextBlock Text="Área Matriz (m²)" Style="{StaticResource LabelStyle}"/>
-                        <TextBox Text="{Binding PredioActual.AreaMatrizM2, Mode=TwoWay, StringFormat=N2, UpdateSourceTrigger=PropertyChanged}" 
-                                 Style="{StaticResource TextBoxStyle}"/>
+                        <!-- GRID 1: Situación Predial / Estado Predio -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-                        <TextBlock Text="Área Afectada (m²)" Style="{StaticResource LabelStyle}"/>
-                        <TextBox Text="{Binding PredioActual.AreaAfectadaM2, Mode=TwoWay, StringFormat=N2, UpdateSourceTrigger=PropertyChanged}" 
-                                 Style="{StaticResource TextBoxStyle}"/>
+                            <!-- Situación Predial -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Situación Predial" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{x:Static services:ListasPACRIGIS.SituacionPredio}"
+                                          SelectedItem="{Binding PredioActual.SituacionPredio, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          ToolTip="Situación general del proceso predial"/>
+                            </StackPanel>
 
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                            <Run Text="Área Remanente (m²)"/>
-                            <Run Text=" "/>
-                        </TextBlock>
-                        <Border Style="{StaticResource BadgeStyle}" 
-                                Background="#005A9E" 
-                                HorizontalAlignment="Left" 
-                                Margin="0,0,0,4">
-                            <TextBlock Text="Auto" 
-                                       FontSize="10" 
-                                       FontWeight="SemiBold" 
-                                       Foreground="White"/>
-                        </Border>
-                        <TextBox Text="{Binding PredioActual.AreaRemanenteM2, StringFormat=N2, Mode=OneWay}" 
+                            <!-- Estado del Predio -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Estado del Predio" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{x:Static services:ListasPACRIGIS.EstadoPredio}"
+                                          SelectedItem="{Binding PredioActual.EstadoPredio, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          ToolTip="Etapa del expediente predial"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- GRID 2: Documento Propiedad / Tipo Adquisición -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Documento de Propiedad -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Documento de Propiedad" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{x:Static services:ListasPACRIGIS.DocumentoPropiedad}"
+                                          SelectedItem="{Binding PredioActual.DocumentoPropiedad, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          ToolTip="Tipo de documento que acredita la propiedad"/>
+                            </StackPanel>
+
+                            <!-- Tipo de Adquisición -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Tipo de Adquisición" Style="{StaticResource LabelStyle}"/>
+                                <ComboBox ItemsSource="{x:Static services:ListasPACRIGIS.TipoAdquisicion}"
+                                          SelectedItem="{Binding PredioActual.TipoAdquisicion, Mode=TwoWay}"
+                                          Style="{StaticResource ComboBoxStyle}"
+                                          ToolTip="Modalidad de adquisición del área afectada"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Partida Registral -->
+                        <TextBlock Text="Partida Registral" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.PartidaRegistral, Mode=TwoWay}"
                                  Style="{StaticResource TextBoxStyle}"
-                                 IsReadOnly="True"
-                                 Background="{DynamicResource Esri_BackgroundDisabledBrush}"/>
+                                 ToolTip="Número de la partida registral del predio"/>
 
-                        <TextBlock Style="{StaticResource LabelStyle}">
-                            <Run Text="Porcentaje Afectación (%)"/>
-                            <Run Text=" "/>
-                        </TextBlock>
-                        <Border Style="{StaticResource BadgeStyle}" 
-                                Background="#005A9E" 
-                                HorizontalAlignment="Left" 
-                                Margin="0,0,0,4">
-                            <TextBlock Text="Auto" 
-                                       FontSize="10" 
-                                       FontWeight="SemiBold" 
-                                       Foreground="White"/>
-                        </Border>
-                        <TextBox Text="{Binding PredioActual.PorcentajeAfectacion, StringFormat=N2, Mode=OneWay}" 
+
+                        <!-- ÁREAS Y AFECTACIÓN -->
+                        <TextBlock Text="ÁREAS Y AFECTACIÓN" 
+                                    Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <!-- Grid: Área Matriz / Área Afectada -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Área Matriz -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Área Matriz (m²)" Style="{StaticResource LabelStyle}"/>
+                                <TextBox Text="{Binding PredioActual.AreaMatrizM2, Mode=TwoWay, StringFormat=N2, UpdateSourceTrigger=PropertyChanged}" 
+                                         Style="{StaticResource TextBoxStyle}"
+                                         ToolTip="Área total del predio matriz"/>
+                            </StackPanel>
+
+                            <!-- Área Afectada -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Área Afectada (m²)" Style="{StaticResource LabelStyle}"/>
+                                <TextBox Text="{Binding PredioActual.AreaAfectadaM2, Mode=TwoWay, StringFormat=N2, UpdateSourceTrigger=PropertyChanged}" 
+                                         Style="{StaticResource TextBoxStyle}"
+                                         ToolTip="Área afectada por la obra"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Área Remanente -->
+                        <TextBlock Text="Área Remanente (m²)" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.AreaRemanenteM2, Mode=OneWay, StringFormat=N2}"
+                                 IsReadOnly="True"
                                  Style="{StaticResource TextBoxStyle}"
-                                 IsReadOnly="True"
-                                 Background="{DynamicResource Esri_BackgroundDisabledBrush}"/>
+                                 Background="#252526"
+                                 ToolTip="Área restante luego de la afectación"/>
 
-                        <Border Background="#0E639C" 
-                                Padding="10" 
-                                CornerRadius="3" 
-                                Margin="0,5,0,0">
-                            <TextBlock FontSize="13" 
-                                       FontWeight="SemiBold" 
-                                       Foreground="White"
-                                       TextWrapping="Wrap">
-                                <Run Text="✓ Afectación: "/>
-                                <Run Text="{Binding PredioActual.PorcentajeAfectacion, StringFormat=N2, FallbackValue='14.78'}"/>
-                                <Run Text="% del predio matriz"/>
-                            </TextBlock>
-                        </Border>
+                        <!-- Longitud de Afectación -->
+                        <TextBlock Text="Longitud de Afectación (km)" Style="{StaticResource LabelStyle}"/>
+                        <TextBox Text="{Binding PredioActual.LongitudAfectacionKM, Mode=TwoWay, StringFormat=N3}"
+                                 Style="{StaticResource TextBoxStyle}"
+                                 ToolTip="Longitud de afectación en kilómetros"/>
 
-                        <Border Style="{StaticResource InfoBoxStyle}">
-                            <TextBlock FontSize="12" 
-                                       TextWrapping="Wrap" 
-                                       Foreground="White">
-                                <Run Text="💡 Los campos marcados con "/>
-                                <Run Text="*" Foreground="#FF6B6B" FontWeight="Bold"/>
-                                <Run Text=" son obligatorios. Las áreas remanente y porcentaje se calculan automáticamente."/>
-                            </TextBlock>
-                        </Border>
+                        <!-- INSPECCIÓN DE CAMPO -->
+                        <TextBlock Text="INSPECCIÓN DE CAMPO" 
+                                   Style="{StaticResource HeaderTextBlockStyle}"/>
+                        <Separator Style="{StaticResource SeparatorStyle}"/>
+
+                        <TextBlock Text="Fecha de Inspección de Campo" Style="{StaticResource LabelStyle}"/>
+                        <DatePicker SelectedDate="{Binding PredioActual.FechaInspeccionCampo, Mode=TwoWay}"
+                                    Style="{StaticResource DatePickerStyle}"
+                                    ToolTip="Fecha en que se realizó la inspección de campo"/>
 
                     </StackPanel>
                 </ScrollViewer>

@@ -12,7 +12,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using PACRIGIS.UI.DockPanes;
 
+using ArcGIS.Desktop.Framework;
+using ArcGIS.Desktop.Framework.Contracts;
 
 namespace PACRIGIS.UI.DockPanes
 {
@@ -21,9 +24,16 @@ namespace PACRIGIS.UI.DockPanes
     /// </summary>
     public partial class PanelPACRISDockPaneView : UserControl
     {
+        
+
         public PanelPACRISDockPaneView()
         {
             InitializeComponent();
+
+            if (!System.ComponentModel.DesignerProperties.GetIsInDesignMode(this))
+            {
+                //DataContext = new PanelPACRISDockPaneViewModel();
+            }
         }
     }
 }
